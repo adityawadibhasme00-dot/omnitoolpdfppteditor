@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://omnitools-studio.pages.dev/sitemap.xml
+Sitemap: https://omnitools-web.pages.dev/sitemap.xml
