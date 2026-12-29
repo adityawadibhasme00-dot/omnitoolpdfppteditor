@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://omnitoolpdfppteditor.netlify.app/sitemap.xml
+Sitemap: https://omnitools-studio.pages.dev/sitemap.xml
