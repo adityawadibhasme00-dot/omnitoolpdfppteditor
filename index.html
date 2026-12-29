@@ -151,7 +151,7 @@
   <!-- ==================== MAIN 5 SECTIONS CONTAINER ==================== -->
   <main id="sectionsContainer" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12"></main>
 
-  <!-- ==================== FOOTER WITH REAL VISITOR COUNTER ==================== -->
+  <!-- ==================== FOOTER ==================== -->
   <footer class="border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 py-6 px-4 sm:px-6 lg:px-8 mt-auto">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-600 dark:text-neutral-400">
       <div class="flex items-center gap-2">
@@ -164,9 +164,8 @@
       </div>
 
       <div class="inline-flex items-center gap-2 px-3.5 py-2 bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700">
-        <i data-lucide="eye" class="w-3.5 h-3.5 text-rose-600 dark:text-rose-400"></i>
-        <span>Total Views:</span>
-        <strong id="totalVisitorsCount" class="text-neutral-900 dark:text-white font-extrabold tabular-nums">—</strong>
+        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-rose-600 dark:text-rose-400"></i>
+        <span class="font-semibold text-neutral-900 dark:text-white">100% Private • Runs Locally • 50 Free Tools</span>
       </div>
     </div>
   </footer>
@@ -2285,39 +2284,6 @@
       refreshIcons();
     }
 
-    // ==================== REAL VISITOR COUNTER ====================
-    async function initVisitorCounter() {
-      const totalEl = document.getElementById('totalVisitorsCount');
-      if (!totalEl) return;
-
-      // Increment once per browser session; otherwise fetch the current real count
-      const alreadyCounted = sessionStorage.getItem('omni_view_counted') === '1';
-      const endpoint = alreadyCounted
-        ? 'https://api.counterapi.dev/v1/omnitools-live-views-v1/total/'
-        : 'https://api.counterapi.dev/v1/omnitools-live-views-v1/total/up';
-
-      try {
-        const res = await fetch(endpoint);
-        if (res.ok) {
-          const data = await res.json();
-          if (data && typeof data.count === 'number') {
-            sessionStorage.setItem('omni_view_counted', '1');
-            totalEl.textContent = data.count.toLocaleString();
-            return;
-          }
-        }
-      } catch (e) {}
-
-      // Honest local fallback if counter API is unreachable (no fake base number)
-      let localCount = parseInt(localStorage.getItem('omni_real_views') || '0', 10) || 0;
-      if (!alreadyCounted) {
-        localCount += 1;
-        localStorage.setItem('omni_real_views', String(localCount));
-        sessionStorage.setItem('omni_view_counted', '1');
-      }
-      totalEl.textContent = localCount.toLocaleString();
-    }
-
     // ==================== INITIALIZATION ====================
     function initApp() {
       try {
@@ -2330,7 +2296,6 @@
       } catch (e) {}
 
       renderSections('');
-      initVisitorCounter();
 
       const heroSearch = document.getElementById('heroSearchInput');
       if (heroSearch) {
