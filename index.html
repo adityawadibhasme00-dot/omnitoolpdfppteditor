@@ -1,0 +1,2367 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OmniTools Studio — 50 Free Browser Tools (PDF, Docs, Video, Image & AI)</title>
+  <meta name="description" content="50 free, private browser-based tools to merge/split/compress PDFs, write documents, trim videos, remove watermarks, and run OCR without uploading files." />
+  <meta name="robots" content="index, follow" />
+  <meta name="referrer" content="no-referrer" />
+  <meta property="og:title" content="OmniTools Studio — 50 Free Browser Tools" />
+  <meta property="og:description" content="Edit PDFs, write documents, trim videos, compress images & remove watermarks 100% locally in your browser." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e11d48'/%3E%3Cpath d='M8 12l8-4 8 4-8 4-8-4zm0 5l8 4 8-4m-16 5l8 4 8-4' stroke='%23fff' stroke-width='2.2' fill='none' stroke-linecap='square'/%3E%3C/svg%3E" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (window.tailwind) {
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+          }
+        }
+      };
+    }
+  </script>
+
+  <!-- Pinned Client-Side Libraries + DOMPurify XSS Sanitizer -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.7/purify.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    button { border-radius: 0 !important; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-thumb { background: #a3a3a3; }
+    .dark ::-webkit-scrollbar-thumb { background: #404040; }
+    .drop-active { border-color: #e11d48 !important; background-color: rgba(225, 29, 72, 0.08) !important; }
+    .checker-bg {
+      background-color: #f5f5f5;
+      background-image:
+        repeating-conic-gradient(#d4d4d4 0% 25%, transparent 0% 50%);
+      background-size: 16px 16px;
+    }
+    .dark .checker-bg {
+      background-color: #171717;
+      background-image:
+        repeating-conic-gradient(#262626 0% 25%, transparent 0% 50%);
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-anim { animation: toastIn 0.2s ease-out forwards; }
+    @media print {
+      body * { visibility: hidden !important; }
+      #printArea, #printArea * { visibility: visible !important; }
+      #printArea {
+        position: fixed !important; left: 0 !important; top: 0 !important;
+        width: 100% !important; background: #fff !important; color: #000 !important;
+        border: none !important; box-shadow: none !important; padding: 24px !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-neutral-50 text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100 min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- ==================== STICKY NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-neutral-900/95 backdrop-blur-md border-b border-neutral-200 dark:border-neutral-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" class="flex items-center gap-2.5 shrink-0 group">
+        <div class="w-9 h-9 bg-rose-600 flex items-center justify-center text-white shadow-sm group-hover:bg-rose-700 transition-colors">
+          <i data-lucide="layers" class="w-5 h-5"></i>
+        </div>
+        <span class="font-extrabold text-lg tracking-tight text-neutral-900 dark:text-white">OmniTools</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-semibold text-neutral-700 dark:text-neutral-300">
+        <a href="#section-pdf" class="px-3 py-1.5 hover:bg-rose-50 dark:hover:bg-rose-950/50 hover:text-rose-600 dark:hover:text-rose-400 transition">PDF</a>
+        <a href="#section-doc" class="px-3 py-1.5 hover:bg-orange-50 dark:hover:bg-orange-950/50 hover:text-orange-600 dark:hover:text-orange-400 transition">Docs</a>
+        <a href="#section-video" class="px-3 py-1.5 hover:bg-purple-50 dark:hover:bg-purple-950/50 hover:text-purple-600 dark:hover:text-purple-400 transition">Video & Audio</a>
+        <a href="#section-image" class="px-3 py-1.5 hover:bg-amber-50 dark:hover:bg-amber-950/50 hover:text-amber-600 dark:hover:text-amber-400 transition">Image</a>
+        <a href="#section-smart" class="px-3 py-1.5 hover:bg-fuchsia-50 dark:hover:bg-fuchsia-950/50 hover:text-fuchsia-700 dark:hover:text-fuchsia-400 transition">Utilities</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button onclick="openSearchModal()" class="flex items-center gap-2 px-3 py-1.5 text-sm text-neutral-700 dark:text-neutral-200 bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 border border-neutral-300 dark:border-neutral-700 transition">
+          <i data-lucide="search" class="w-4 h-4"></i>
+          <span class="hidden sm:inline text-xs font-semibold">Search</span>
+          <kbd class="hidden sm:inline-block text-[10px] font-bold bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 px-1.5 py-0.5">Ctrl K</kbd>
+        </button>
+        <button id="themeToggleBtn" onclick="toggleTheme()" class="p-2 bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700 transition" title="Toggle Theme">
+          <i id="themeIcon" data-lucide="moon" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO BANNER ==================== -->
+  <section class="bg-white dark:bg-neutral-900 border-b border-neutral-200 dark:border-neutral-800 pt-10 pb-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-4xl mx-auto text-center">
+      <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-neutral-900 dark:text-white mb-3">
+        All-in-One <span class="text-rose-600 dark:text-rose-500">PDF, Video, Docs & Image</span> Tools
+      </h1>
+      <p class="text-neutral-600 dark:text-neutral-400 text-sm sm:text-base max-w-xl mx-auto mb-6">
+        Free online tools to edit PDFs, write documents, trim videos, compress images, and remove watermarks directly in your browser.
+      </p>
+
+      <!-- Instant Filter Search Bar -->
+      <div class="max-w-xl mx-auto relative mb-6">
+        <i data-lucide="search" class="w-4 h-4 text-neutral-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+        <input id="heroSearchInput" type="text" placeholder="Search tools (Merge PDF, Watermark, Resume, Audio, QR)..." class="w-full pl-11 pr-4 py-3 bg-white dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-700 text-sm focus:outline-none focus:ring-2 focus:ring-rose-600" />
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="categoryPills" class="flex flex-wrap items-center justify-center gap-2">
+        <button data-cat="all" class="cat-pill px-4 py-2 text-xs sm:text-sm font-bold bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 border border-neutral-900 dark:border-white transition">All (50)</button>
+        <button data-cat="pdf" class="cat-pill px-4 py-2 text-xs sm:text-sm font-bold bg-white dark:bg-neutral-900 text-rose-600 dark:text-rose-400 border border-rose-300 dark:border-rose-800 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition">PDF (20)</button>
+        <button data-cat="doc" class="cat-pill px-4 py-2 text-xs sm:text-sm font-bold bg-white dark:bg-neutral-900 text-orange-600 dark:text-orange-400 border border-orange-300 dark:border-orange-800 hover:bg-orange-50 dark:hover:bg-orange-950/40 transition">Docs (7)</button>
+        <button data-cat="video" class="cat-pill px-4 py-2 text-xs sm:text-sm font-bold bg-white dark:bg-neutral-900 text-purple-600 dark:text-purple-400 border border-purple-300 dark:border-purple-800 hover:bg-purple-50 dark:hover:bg-purple-950/40 transition">Video & Audio (7)</button>
+        <button data-cat="image" class="cat-pill px-4 py-2 text-xs sm:text-sm font-bold bg-white dark:bg-neutral-900 text-amber-700 dark:text-amber-400 border border-amber-300 dark:border-amber-800 hover:bg-amber-50 dark:hover:bg-amber-950/40 transition">Image (8)</button>
+        <button data-cat="smart" class="cat-pill px-4 py-2 text-xs sm:text-sm font-bold bg-white dark:bg-neutral-900 text-fuchsia-700 dark:text-fuchsia-400 border border-fuchsia-300 dark:border-fuchsia-800 hover:bg-fuchsia-50 dark:hover:bg-fuchsia-950/40 transition">Utilities (8)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN 5 SECTIONS CONTAINER ==================== -->
+  <main id="sectionsContainer" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12"></main>
+
+  <!-- ==================== FOOTER WITH REAL VISITOR COUNTER ==================== -->
+  <footer class="border-t border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 py-6 px-4 sm:px-6 lg:px-8 mt-auto">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-600 dark:text-neutral-400">
+      <div class="flex items-center gap-2">
+        <div class="w-6 h-6 bg-rose-600 flex items-center justify-center text-white">
+          <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+        </div>
+        <span class="font-bold text-neutral-900 dark:text-white text-sm">OmniTools</span>
+        <span class="text-neutral-400">•</span>
+        <span>All files are processed locally in your browser.</span>
+      </div>
+
+      <div class="inline-flex items-center gap-2 px-3.5 py-2 bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700">
+        <i data-lucide="eye" class="w-3.5 h-3.5 text-rose-600 dark:text-rose-400"></i>
+        <span>Total Views:</span>
+        <strong id="totalVisitorsCount" class="text-neutral-900 dark:text-white font-extrabold tabular-nums">—</strong>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== TOOL WORKSPACE MODAL ==================== -->
+  <div id="toolModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 shadow-2xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 shrink-0">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="modalIconWrap" class="w-9 h-9 flex items-center justify-center text-white shrink-0 bg-rose-600">
+            <i id="modalIcon" data-lucide="wrench" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <h2 id="modalTitle" class="font-extrabold text-base sm:text-lg text-neutral-900 dark:text-white truncate">Tool</h2>
+            <p id="modalDesc" class="text-xs text-neutral-500 dark:text-neutral-400 truncate">Description</p>
+          </div>
+        </div>
+        <button onclick="closeToolModal()" class="p-2 bg-neutral-200 dark:bg-neutral-800 hover:bg-rose-600 hover:text-white text-neutral-700 dark:text-neutral-200 transition" title="Close (ESC)">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="modalWorkspace" class="p-5 overflow-y-auto flex-1 space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ==================== CTRL+K SEARCH MODAL ==================== -->
+  <div id="searchModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-start justify-center pt-16 sm:pt-24 p-4">
+    <div class="bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 shadow-2xl w-full max-w-xl overflow-hidden">
+      <div class="flex items-center gap-3 px-4 py-3 border-b border-neutral-200 dark:border-neutral-800">
+        <i data-lucide="search" class="w-4 h-4 text-neutral-400"></i>
+        <input id="quickSearchInput" type="text" placeholder="Type any of the 50 tools..." class="flex-1 bg-transparent text-sm focus:outline-none text-neutral-900 dark:text-white" />
+        <button onclick="closeSearchModal()" class="px-2 py-1 text-xs font-bold bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700">ESC</button>
+      </div>
+      <div id="quickSearchResults" class="max-h-80 overflow-y-auto divide-y divide-neutral-100 dark:divide-neutral-800"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST CONTAINER ==================== -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 pointer-events-none max-w-sm"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // Configure PDF.js Worker safely
+    if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    // Safe Lucide icon refresh helper
+    function refreshIcons() {
+      try { if (window.lucide) window.lucide.createIcons(); } catch (e) {}
+    }
+
+    // Global State
+    let activeCategory = 'all';
+    let activePdfSub = 'all';
+    let activeCleanup = null;
+    let pendingWriterText = null;
+
+    // ==================== 50 TOOLS REGISTRY ====================
+    const SECTIONS = [
+      {
+        id: 'section-pdf', key: 'pdf', title: 'PDF Studio',
+        subtitle: '20 complete browser-based PDF utilities: Organize, Convert, Edit, Sign & Optimize.',
+        icon: 'file-text',
+        accent: {
+          bg: 'bg-rose-50 dark:bg-rose-950/30', border: 'border-rose-200 dark:border-rose-900',
+          text: 'text-rose-600 dark:text-rose-400', badge: 'bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300',
+          iconBg: 'bg-rose-600', hover: 'hover:border-rose-500 dark:hover:border-rose-600'
+        },
+        tools: [
+          { id: 'merge-pdf', sub: 'organize', name: 'Merge PDF', desc: 'Combine multiple PDFs into one file.', icon: 'file-plus-2' },
+          { id: 'split-pdf', sub: 'organize', name: 'Split PDF', desc: 'Extract custom ranges or split all to ZIP.', icon: 'scissors' },
+          { id: 'remove-pages', sub: 'organize', name: 'Remove Pages', desc: 'Visually click and delete unwanted pages.', icon: 'file-minus' },
+          { id: 'extract-pages', sub: 'organize', name: 'Extract Pages', desc: 'Pick specific pages to save as a new PDF.', icon: 'file-output' },
+          { id: 'organize-pdf', sub: 'organize', name: 'Organize / Reorder', desc: 'Rearrange page order up or down easily.', icon: 'arrow-up-down' },
+          { id: 'reverse-pdf', sub: 'organize', name: 'Reverse PDF Order', desc: 'Flip all pages from last to first.', icon: 'flip-vertical-2' },
+          { id: 'img-to-pdf', sub: 'convert', name: 'Images to PDF', desc: 'Convert JPG/PNG images into a PDF.', icon: 'image-plus' },
+          { id: 'pdf-to-img', sub: 'convert', name: 'PDF to JPG / PNG', desc: 'Render PDF pages as HD images or ZIP.', icon: 'images' },
+          { id: 'pdf-to-text', sub: 'convert', name: 'PDF to Text', desc: 'Extract readable text from any PDF.', icon: 'file-type' },
+          { id: 'text-to-pdf', sub: 'convert', name: 'Text to PDF', desc: 'Turn plain notes into a clean PDF.', icon: 'file-pen' },
+          { id: 'rotate-pdf', sub: 'edit', name: 'Rotate PDF', desc: 'Rotate all pages 90°, 180°, or 270°.', icon: 'rotate-cw' },
+          { id: 'page-numbers', sub: 'edit', name: 'Add Page Numbers', desc: 'Stamp page numbers on every page.', icon: 'hash' },
+          { id: 'add-watermark', sub: 'edit', name: 'Add PDF Watermark', desc: 'Place diagonal text watermark on PDF.', icon: 'stamp' },
+          { id: 'sign-pdf', sub: 'edit', name: 'Sign PDF', desc: 'Draw or type your signature onto a PDF.', icon: 'pen-tool' },
+          { id: 'crop-pdf', sub: 'edit', name: 'Crop PDF Margins', desc: 'Trim extra margins from all PDF pages.', icon: 'crop' },
+          { id: 'compress-pdf', sub: 'optimize', name: 'Compress PDF', desc: 'Reduce PDF file size with quality modes.', icon: 'minimize-2' },
+          { id: 'grayscale-pdf', sub: 'optimize', name: 'Grayscale PDF', desc: 'Convert color PDF to black & white.', icon: 'contrast' },
+          { id: 'flatten-pdf', sub: 'optimize', name: 'Flatten / Lock Copy', desc: 'Rasterize pages to prevent text edits.', icon: 'lock' },
+          { id: 'edit-metadata', sub: 'optimize', name: 'Edit PDF Metadata', desc: 'Update Title, Author, Subject & Keywords.', icon: 'tags' },
+          { id: 'pdf-inspector', sub: 'optimize', name: 'PDF Inspector & Viewer', desc: 'Inspect page sizes, metadata & preview.', icon: 'eye' }
+        ]
+      },
+      {
+        id: 'section-doc', key: 'doc', title: 'Document & Text Studio',
+        subtitle: '7 writing & productivity tools: Rich Writer, ATS Resume, Markdown, Diff, Invoice & Voice Typing.',
+        icon: 'file-edit',
+        accent: {
+          bg: 'bg-orange-50 dark:bg-orange-950/30', border: 'border-orange-200 dark:border-orange-900',
+          text: 'text-orange-600 dark:text-orange-400', badge: 'bg-orange-100 dark:bg-orange-950 text-orange-700 dark:text-orange-300',
+          iconBg: 'bg-orange-600', hover: 'hover:border-orange-500 dark:hover:border-orange-600'
+        },
+        tools: [
+          { id: 'doc-writer', name: 'Rich Document Writer', desc: 'Format text, use templates & export DOC/PDF.', icon: 'file-text' },
+          { id: 'resume-builder', name: 'ATS Resume Builder', desc: 'Create a clean, printable ATS-ready resume.', icon: 'briefcase' },
+          { id: 'markdown-editor', name: 'Markdown Editor', desc: 'Live Markdown preview with MD & HTML export.', icon: 'code-2' },
+          { id: 'word-counter', name: 'Word Counter & Case', desc: 'Count words, reading time & convert text case.', icon: 'pilcrow' },
+          { id: 'text-diff', name: 'Text Diff / Compare', desc: 'Compare two texts line-by-line for changes.', icon: 'git-compare' },
+          { id: 'invoice-generator', name: 'Invoice Generator', desc: 'Build itemized GST/tax invoices & print PDF.', icon: 'receipt' },
+          { id: 'speech-to-text', name: 'Speech to Text', desc: 'Live voice typing in English & Hindi.', icon: 'mic' }
+        ]
+      },
+      {
+        id: 'section-video', key: 'video', title: 'Video & Audio Studio',
+        subtitle: '7 media utilities: Video Trimmer, HD Snapshot, Screen Recorder, Audio Extractor, Cutter & Voice Recorder.',
+        icon: 'film',
+        accent: {
+          bg: 'bg-purple-50 dark:bg-purple-950/30', border: 'border-purple-200 dark:border-purple-900',
+          text: 'text-purple-600 dark:text-purple-400', badge: 'bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300',
+          iconBg: 'bg-purple-600', hover: 'hover:border-purple-500 dark:hover:border-purple-600'
+        },
+        tools: [
+          { id: 'video-trimmer', name: 'Video Trimmer', desc: 'Trim start/end timestamps & export WEBM.', icon: 'scissors' },
+          { id: 'video-snapshot', name: 'Video to HD Snapshot', desc: 'Capture crisp PNG frames from any video.', icon: 'camera' },
+          { id: 'screen-recorder', name: 'Screen Recorder', desc: 'Record your screen & audio right in browser.', icon: 'monitor' },
+          { id: 'video-mute', name: 'Video Mute Tool', desc: 'Strip audio track cleanly from any video.', icon: 'volume-x' },
+          { id: 'audio-extractor', name: 'Audio Extractor & Speed', desc: 'Extract WAV audio & adjust playback speed.', icon: 'music' },
+          { id: 'audio-cutter', name: 'Audio / Ringtone Cutter', desc: 'Cut exact audio segments & download WAV.', icon: 'audio-waveform' },
+          { id: 'voice-recorder', name: 'Voice Recorder', desc: 'Record microphone audio with live visualizer.', icon: 'mic-2' }
+        ]
+      },
+      {
+        id: 'section-image', key: 'image', title: 'Image & Watermark Studio',
+        subtitle: '8 image tools: Brush Watermark Remover, Exact-KB Compressor, Batch Converter, Resizer & Filters.',
+        icon: 'image',
+        accent: {
+          bg: 'bg-amber-50 dark:bg-amber-950/30', border: 'border-amber-200 dark:border-amber-900',
+          text: 'text-amber-700 dark:text-amber-400', badge: 'bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300',
+          iconBg: 'bg-amber-600', hover: 'hover:border-amber-500 dark:hover:border-amber-600'
+        },
+        tools: [
+          { id: 'watermark-remover', name: 'Watermark Remover', desc: 'Brush over watermarks to blend & remove.', icon: 'eraser' },
+          { id: 'exact-compressor', name: 'Exact-Size Compressor', desc: 'Hit exact 50KB, 100KB, 200KB or custom KB.', icon: 'gauge' },
+          { id: 'image-converter', name: 'Batch Image Converter', desc: 'Convert PNG, JPG, WEBP in bulk to ZIP.', icon: 'refresh-cw' },
+          { id: 'image-resizer', name: 'Image Resizer', desc: 'Resize by pixels or social media presets.', icon: 'scaling' },
+          { id: 'photo-filters', name: 'Photo Filters & Adjust', desc: 'Tweak brightness, contrast, blur & sepia.', icon: 'sliders' },
+          { id: 'image-watermark', name: 'Add Image Watermark', desc: 'Stamp custom text watermark on photos.', icon: 'copyright' },
+          { id: 'bg-color-remover', name: 'Background Color Remover', desc: 'Click any background color to make transparent.', icon: 'wand-2' },
+          { id: 'color-picker', name: 'Color Picker & Palette', desc: 'Pick HEX/RGB colors & extract 6-color palette.', icon: 'pipette' }
+        ]
+      },
+      {
+        id: 'section-smart', key: 'smart', title: 'Smart, AI & Everyday Utilities',
+        subtitle: '8 everyday & developer tools: OCR, QR Code, ZIP, Passwords, JSON/CSV, Base64, Units & Text-to-Speech.',
+        icon: 'cpu',
+        accent: {
+          bg: 'bg-fuchsia-50 dark:bg-fuchsia-950/30', border: 'border-fuchsia-200 dark:border-fuchsia-900',
+          text: 'text-fuchsia-700 dark:text-fuchsia-400', badge: 'bg-fuchsia-100 dark:bg-fuchsia-950 text-fuchsia-800 dark:text-fuchsia-300',
+          iconBg: 'bg-fuchsia-700', hover: 'hover:border-fuchsia-500 dark:hover:border-fuchsia-600'
+        },
+        tools: [
+          { id: 'ocr-tool', name: 'OCR Image to Text', desc: 'Extract text from photos (English & Hindi).', icon: 'scan-text' },
+          { id: 'qr-generator', name: 'QR Code Generator', desc: 'Create QR codes for URL, Wi-Fi, or UPI.', icon: 'qr-code' },
+          { id: 'zip-tool', name: 'ZIP Creator & Extractor', desc: 'Pack files into ZIP or extract ZIP contents.', icon: 'folder-archive' },
+          { id: 'password-gen', name: 'Password Generator', desc: 'Generate strong passwords with strength meter.', icon: 'key-round' },
+          { id: 'json-csv', name: 'JSON & CSV Converter', desc: 'Beautify, minify JSON & convert to CSV.', icon: 'braces' },
+          { id: 'base64-tool', name: 'Base64 Encode / Decode', desc: 'Convert text or files to/from Base64.', icon: 'binary' },
+          { id: 'unit-converter', name: 'Unit & Data Converter', desc: 'Convert Length, Weight, Temp & Data sizes.', icon: 'ruler' },
+          { id: 'text-to-speech', name: 'Text to Speech', desc: 'Listen to any text read aloud by browser.', icon: 'volume-2' }
+        ]
+      }
+    ];
+
+    const ALL_TOOLS = SECTIONS.flatMap(s => s.tools.map(t => ({ ...t, sectionKey: s.key, sectionTitle: s.title, accent: s.accent })));
+
+    // ==================== COMMON HELPERS ====================
+    function showToast(msg, type = 'info') {
+      const c = document.getElementById('toastContainer');
+      if (!c) return;
+      const cls = {
+        success: 'bg-neutral-900 dark:bg-amber-600 text-white border border-amber-500',
+        error: 'bg-rose-600 text-white border border-rose-700',
+        warning: 'bg-amber-600 text-white border border-amber-700',
+        info: 'bg-neutral-900 text-white border border-neutral-700'
+      };
+      const el = document.createElement('div');
+      el.className = `toast-anim pointer-events-auto flex items-center gap-2 px-4 py-3 shadow-lg text-sm font-semibold ${cls[type] || cls.info}`;
+      el.textContent = msg;
+      c.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s'; setTimeout(() => el.remove(), 250); }, 3000);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function sanitizeHtml(dirty) {
+      if (window.DOMPurify) return window.DOMPurify.sanitize(String(dirty || ''));
+      return escapeHtml(dirty);
+    }
+
+    function sanitizeWinAnsi(str) {
+      return String(str || '')
+        .replace(/₹/g, 'Rs.')
+        .replace(/[“”]/g, '"').replace(/[‘’]/g, "'")
+        .replace(/[–—]/g, '-').replace(/…/g, '...')
+        .replace(/[^\x09\x0A\x0D\x20-\x7E\xA0-\xFF]/g, '?');
+    }
+
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    function copyTextSafe(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('Copied to clipboard!', 'success'); }
+      catch (e) { showToast('Copy failed. Please copy manually.', 'error'); }
+      ta.remove();
+    }
+
+    function dropZoneHTML(id, accept, label, multiple = false) {
+      return `
+        <label for="${id}" data-dz="${id}" class="flex flex-col items-center justify-center p-6 border-2 border-dashed border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-800/50 hover:border-rose-500 cursor-pointer transition text-center">
+          <i data-lucide="upload-cloud" class="w-8 h-8 text-neutral-400 mb-2"></i>
+          <span class="text-sm font-bold text-neutral-800 dark:text-neutral-200">${label}</span>
+          <span class="text-xs text-neutral-500 mt-1">Click to browse or drag & drop files here</span>
+          <input id="${id}" type="file" accept="${accept}" ${multiple ? 'multiple' : ''} class="hidden" />
+        </label>
+      `;
+    }
+
+    function bindDropZone(ws, id, onFiles) {
+      const inp = ws.querySelector('#' + id);
+      const dz = ws.querySelector(`[data-dz="${id}"]`);
+      if (!inp || !dz) return;
+      const handle = fs => { if (fs && fs.length) onFiles(Array.from(fs)); };
+      inp.onchange = e => handle(e.target.files);
+      dz.ondragover = e => { e.preventDefault(); dz.classList.add('drop-active'); };
+      dz.ondragleave = () => dz.classList.remove('drop-active');
+      dz.ondrop = e => { e.preventDefault(); dz.classList.remove('drop-active'); handle(e.dataTransfer.files); };
+    }
+
+    async function loadPdfLib(buf) {
+      if (!window.PDFLib) throw new Error('PDF-Lib not loaded');
+      return await window.PDFLib.PDFDocument.load(buf.slice(0), { ignoreEncryption: true });
+    }
+
+    async function loadPdfJs(buf) {
+      if (!window.pdfjsLib) throw new Error('PDF.js not loaded');
+      return await window.pdfjsLib.getDocument({ data: new Uint8Array(buf.slice(0)) }).promise;
+    }
+
+    async function renderPdfPage(pdfJsDoc, pageNum, scale = 1.0) {
+      const page = await pdfJsDoc.getPage(pageNum);
+      const vp = page.getViewport({ scale });
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.floor(vp.width));
+      canvas.height = Math.max(1, Math.floor(vp.height));
+      await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+      return canvas;
+    }
+
+    function createSafeRecorder(stream) {
+      const types = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm', 'audio/webm'];
+      for (const t of types) {
+        if (window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) {
+          try { return new MediaRecorder(stream, { mimeType: t }); } catch (e) {}
+        }
+      }
+      return new MediaRecorder(stream);
+    }
+
+    function audioBufferToWav(buffer) {
+      const numCh = buffer.numberOfChannels, sr = buffer.sampleRate, len = buffer.length;
+      const dataLen = len * numCh * 2;
+      const ab = new ArrayBuffer(44 + dataLen);
+      const v = new DataView(ab);
+      const wsStr = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+      wsStr(0, 'RIFF'); v.setUint32(4, 36 + dataLen, true); wsStr(8, 'WAVE');
+      wsStr(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true);
+      v.setUint16(22, numCh, true); v.setUint32(24, sr, true);
+      v.setUint32(28, sr * numCh * 2, true); v.setUint16(32, numCh * 2, true); v.setUint16(34, 16, true);
+      wsStr(36, 'data'); v.setUint32(40, dataLen, true);
+      let off = 44;
+      const chData = Array.from({ length: numCh }, (_, c) => buffer.getChannelData(c));
+      for (let i = 0; i < len; i++) {
+        for (let c = 0; c < numCh; c++) {
+          const s = Math.max(-1, Math.min(1, chData[c][i]));
+          v.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+          off += 2;
+        }
+      }
+      return new Blob([ab], { type: 'audio/wav' });
+    }
+
+    function openInWriter(text) {
+      pendingWriterText = text;
+      openTool('doc-writer');
+    }
+
+    // ==================== 50 WORKING TOOL HANDLERS ====================
+    const TOOL_HANDLERS = {
+      // ---------- SECTION 1: 20 PDF TOOLS ----------
+      'merge-pdf': (ws) => {
+        let files = [];
+        ws.innerHTML = `
+          ${dropZoneHTML('mIn', '.pdf', 'Upload 2 or more PDF files to merge', true)}
+          <ul id="mList" class="space-y-2 text-xs"></ul>
+          <button id="mGo" class="hidden w-full py-3 bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm">Merge & Download PDF</button>
+        `;
+        const render = () => {
+          const list = ws.querySelector('#mList');
+          list.innerHTML = files.map((f, i) => `
+            <li class="flex items-center justify-between p-2.5 bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700">
+              <span class="truncate font-semibold">${i + 1}. ${escapeHtml(f.name)}</span>
+              <button data-rm="${i}" class="px-2 py-1 bg-rose-600 text-white text-xs font-bold">Remove</button>
+            </li>
+          `).join('');
+          list.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { files.splice(+b.dataset.rm, 1); render(); });
+          ws.querySelector('#mGo').classList.toggle('hidden', files.length < 2);
+        };
+        bindDropZone(ws, 'mIn', fs => { files.push(...fs); render(); });
+        ws.querySelector('#mGo').onclick = async () => {
+          try {
+            const merged = await PDFLib.PDFDocument.create();
+            for (const f of files) {
+              const doc = await loadPdfLib(await f.arrayBuffer());
+              const pages = await merged.copyPages(doc, doc.getPageIndices());
+              pages.forEach(p => merged.addPage(p));
+            }
+            downloadBlob(new Blob([await merged.save()], { type: 'application/pdf' }), 'merged.pdf');
+            showToast('PDFs merged successfully!', 'success');
+          } catch (e) { showToast('Merge failed: ' + e.message, 'error'); }
+        };
+      },
+
+      'split-pdf': (ws) => {
+        let buf = null, total = 0;
+        ws.innerHTML = `
+          ${dropZoneHTML('spIn', '.pdf', 'Upload a PDF to split')}
+          <div id="spCtrl" class="hidden space-y-3">
+            <p id="spInfo" class="text-xs font-bold text-neutral-600 dark:text-neutral-400"></p>
+            <input id="spRange" type="text" placeholder="e.g. 1-3, 5" class="w-full px-3 py-2 border dark:bg-neutral-800 dark:border-neutral-700 text-sm" />
+            <div class="flex flex-wrap gap-2">
+              <button id="spGo" class="flex-1 py-2.5 bg-rose-600 text-white font-bold text-sm">Extract Range PDF</button>
+              <button id="spAll" class="flex-1 py-2.5 bg-neutral-900 dark:bg-neutral-700 text-white font-bold text-sm">Split Every Page (.ZIP)</button>
+            </div>
+          </div>
+        `;
+        bindDropZone(ws, 'spIn', async fs => {
+          buf = await fs[0].arrayBuffer();
+          const doc = await loadPdfLib(buf); total = doc.getPageCount();
+          ws.querySelector('#spInfo').textContent = `Loaded: ${fs[0].name} (${total} pages)`;
+          ws.querySelector('#spRange').value = `1-${Math.min(2, total)}`;
+          ws.querySelector('#spCtrl').classList.remove('hidden');
+        });
+        ws.querySelector('#spGo').onclick = async () => {
+          try {
+            const raw = ws.querySelector('#spRange').value.trim();
+            const indices = new Set();
+            raw.split(',').forEach(part => {
+              const p = part.trim();
+              if (p.includes('-')) {
+                const [a, b] = p.split('-').map(n => parseInt(n, 10));
+                for (let i = Math.max(1, a); i <= Math.min(total, b); i++) indices.add(i - 1);
+              } else {
+                const n = parseInt(p, 10);
+                if (n >= 1 && n <= total) indices.add(n - 1);
+              }
+            });
+            if (!indices.size) return showToast('Enter valid page numbers.', 'warning');
+            const src = await loadPdfLib(buf), out = await PDFLib.PDFDocument.create();
+            const pages = await out.copyPages(src, [...indices].sort((a, b) => a - b));
+            pages.forEach(p => out.addPage(p));
+            downloadBlob(new Blob([await out.save()], { type: 'application/pdf' }), 'split-range.pdf');
+            showToast('Range extracted!', 'success');
+          } catch (e) { showToast('Split failed: ' + e.message, 'error'); }
+        };
+        ws.querySelector('#spAll').onclick = async () => {
+          try {
+            const src = await loadPdfLib(buf), zip = new JSZip();
+            for (let i = 0; i < total; i++) {
+              const out = await PDFLib.PDFDocument.create();
+              const [p] = await out.copyPages(src, [i]); out.addPage(p);
+              zip.file(`page-${i + 1}.pdf`, await out.save());
+            }
+            downloadBlob(await zip.generateAsync({ type: 'blob' }), 'split-pages.zip');
+            showToast('All pages zipped!', 'success');
+          } catch (e) { showToast('ZIP split failed: ' + e.message, 'error'); }
+        };
+      },
+
+      'remove-pages': (ws) => {
+        let buf = null, total = 0, removed = new Set();
+        ws.innerHTML = `
+          ${dropZoneHTML('rmIn', '.pdf', 'Upload a PDF to visually remove pages')}
+          <div id="rmWrap" class="hidden space-y-4">
+            <p class="text-xs text-neutral-500">Click pages to mark them for deletion (crimson overlay).</p>
+            <div id="rmGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+            <button id="rmGo" class="w-full py-3 bg-rose-600 text-white font-bold text-sm">Save PDF Without Selected Pages</button>
+          </div>
+        `;
+        bindDropZone(ws, 'rmIn', async fs => {
+          buf = await fs[0].arrayBuffer(); removed.clear();
+          const pdfJs = await loadPdfJs(buf); total = pdfJs.numPages;
+          const grid = ws.querySelector('#rmGrid'); grid.innerHTML = '';
+          ws.querySelector('#rmWrap').classList.remove('hidden');
+          for (let i = 1; i <= total; i++) {
+            const c = await renderPdfPage(pdfJs, i, 0.35);
+            const card = document.createElement('div');
+            card.className = 'p-2 border-2 border-neutral-200 dark:border-neutral-700 cursor-pointer text-center transition';
+            card.innerHTML = `<img src="${c.toDataURL()}" class="w-full mb-1" /><span class="text-xs font-bold">Page ${i}</span>`;
+            card.onclick = () => {
+              if (removed.has(i - 1)) { removed.delete(i - 1); card.classList.remove('border-rose-600', 'opacity-40'); }
+              else { removed.add(i - 1); card.classList.add('border-rose-600', 'opacity-40'); }
+            };
+            grid.appendChild(card);
+          }
+        });
+        ws.querySelector('#rmGo').onclick = async () => {
+          const keep = Array.from({ length: total }, (_, i) => i).filter(i => !removed.has(i));
+          if (!keep.length) return showToast('You must keep at least 1 page!', 'warning');
+          const src = await loadPdfLib(buf), out = await PDFLib.PDFDocument.create();
+          (await out.copyPages(src, keep)).forEach(p => out.addPage(p));
+          downloadBlob(new Blob([await out.save()], { type: 'application/pdf' }), 'removed-pages.pdf');
+          showToast('Saved updated PDF!', 'success');
+        };
+      },
+
+      'extract-pages': (ws) => {
+        let buf = null, total = 0, selected = new Set();
+        ws.innerHTML = `
+          ${dropZoneHTML('exIn', '.pdf', 'Upload a PDF to visually extract pages')}
+          <div id="exWrap" class="hidden space-y-4">
+            <p class="text-xs text-neutral-500">Click pages to select them (crimson border).</p>
+            <div id="exGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+            <button id="exGo" class="w-full py-3 bg-rose-600 text-white font-bold text-sm">Extract Selected Pages</button>
+          </div>
+        `;
+        bindDropZone(ws, 'exIn', async fs => {
+          buf = await fs[0].arrayBuffer(); selected.clear();
+          const pdfJs = await loadPdfJs(buf); total = pdfJs.numPages;
+          const grid = ws.querySelector('#exGrid'); grid.innerHTML = '';
+          ws.querySelector('#exWrap').classList.remove('hidden');
+          for (let i = 1; i <= total; i++) {
+            const c = await renderPdfPage(pdfJs, i, 0.35);
+            const card = document.createElement('div');
+            card.className = 'p-2 border-2 border-neutral-200 dark:border-neutral-700 cursor-pointer text-center transition';
+            card.innerHTML = `<img src="${c.toDataURL()}" class="w-full mb-1" /><span class="text-xs font-bold">Page ${i}</span>`;
+            card.onclick = () => {
+              if (selected.has(i - 1)) { selected.delete(i - 1); card.classList.remove('border-rose-600', 'bg-rose-50', 'dark:bg-rose-950/40'); }
+              else { selected.add(i - 1); card.classList.add('border-rose-600', 'bg-rose-50', 'dark:bg-rose-950/40'); }
+            };
+            grid.appendChild(card);
+          }
+        });
+        ws.querySelector('#exGo').onclick = async () => {
+          if (!selected.size) return showToast('Select at least 1 page!', 'warning');
+          const src = await loadPdfLib(buf), out = await PDFLib.PDFDocument.create();
+          (await out.copyPages(src, [...selected].sort((a, b) => a - b))).forEach(p => out.addPage(p));
+          downloadBlob(new Blob([await out.save()], { type: 'application/pdf' }), 'extracted-pages.pdf');
+          showToast('Pages extracted!', 'success');
+        };
+      },
+
+      'organize-pdf': (ws) => {
+        let buf = null, order = [];
+        ws.innerHTML = `
+          ${dropZoneHTML('orIn', '.pdf', 'Upload a PDF to reorder pages')}
+          <div id="orWrap" class="hidden space-y-3">
+            <ul id="orList" class="space-y-2 text-xs"></ul>
+            <button id="orGo" class="w-full py-3 bg-rose-600 text-white font-bold text-sm">Save Reordered PDF</button>
+          </div>
+        `;
+        const render = () => {
+          const ul = ws.querySelector('#orList');
+          ul.innerHTML = order.map((pIdx, pos) => `
+            <li class="flex items-center justify-between p-2.5 bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700">
+              <span class="font-bold">Position ${pos + 1} — Original Page ${pIdx + 1}</span>
+              <div class="flex gap-1">
+                <button data-up="${pos}" class="px-2.5 py-1 bg-neutral-800 text-white font-bold">↑</button>
+                <button data-dn="${pos}" class="px-2.5 py-1 bg-neutral-800 text-white font-bold">↓</button>
+              </div>
+            </li>
+          `).join('');
+          ul.querySelectorAll('[data-up]').forEach(b => b.onclick = () => {
+            const i = +b.dataset.up; if (i > 0) { [order[i - 1], order[i]] = [order[i], order[i - 1]]; render(); }
+          });
+          ul.querySelectorAll('[data-dn]').forEach(b => b.onclick = () => {
+            const i = +b.dataset.dn; if (i < order.length - 1) { [order[i + 1], order[i]] = [order[i], order[i + 1]]; render(); }
+          });
+        };
+        bindDropZone(ws, 'orIn', async fs => {
+          buf = await fs[0].arrayBuffer();
+          const doc = await loadPdfLib(buf);
+          order = doc.getPageIndices();
+          ws.querySelector('#orWrap').classList.remove('hidden');
+          render();
+        });
+        ws.querySelector('#orGo').onclick = async () => {
+          const src = await loadPdfLib(buf), out = await PDFLib.PDFDocument.create();
+          (await out.copyPages(src, order)).forEach(p => out.addPage(p));
+          downloadBlob(new Blob([await out.save()], { type: 'application/pdf' }), 'reordered.pdf');
+          showToast('Reordered PDF saved!', 'success');
+        };
+      },
+
+      'reverse-pdf': (ws) => {
+        let buf = null;
+        ws.innerHTML = `
+          ${dropZoneHTML('rvIn', '.pdf', 'Upload a PDF to reverse page order')}
+          <button id="rvGo" class="hidden w-full py-3 bg-rose-600 text-white font-bold text-sm">Reverse & Download PDF</button>
+        `;
+        bindDropZone(ws, 'rvIn', async fs => { buf = await fs[0].arrayBuffer(); ws.querySelector('#rvGo').classList.remove('hidden'); });
+        ws.querySelector('#rvGo').onclick = async () => {
+          const src = await loadPdfLib(buf), out = await PDFLib.PDFDocument.create();
+          const idx = src.getPageIndices().reverse();
+          (await out.copyPages(src, idx)).forEach(p => out.addPage(p));
+          downloadBlob(new Blob([await out.save()], { type: 'application/pdf' }), 'reversed.pdf');
+          showToast('PDF reversed!', 'success');
+        };
+      },
+
+      'img-to-pdf': (ws) => {
+        let files = [];
+        ws.innerHTML = `
+          ${dropZoneHTML('i2pIn', 'image/png,image/jpeg,image/webp', 'Upload images (JPG, PNG, WEBP)', true)}
+          <div class="flex flex-wrap gap-3 text-xs items-center">
+            <label class="font-bold">Page Size:
+              <select id="i2pSize" class="ml-1 px-2 py-1.5 border dark:bg-neutral-800 dark:border-neutral-700">
+                <option value="fit">Fit to Image</option>
+                <option value="a4">A4 (595×842)</option>
+                <option value="letter">Letter (612×792)</option>
+              </select>
+            </label>
+            <span id="i2pCount" class="font-bold text-rose-600">0 images selected</span>
+          </div>
+          <button id="i2pGo" class="hidden w-full py-3 bg-rose-600 text-white font-bold text-sm">Convert to PDF</button>
+        `;
+        bindDropZone(ws, 'i2pIn', fs => {
+          files = fs;
+          ws.querySelector('#i2pCount').textContent = `${files.length} image(s) selected`;
+          ws.querySelector('#i2pGo').classList.remove('hidden');
+        });
+        ws.querySelector('#i2pGo').onclick = async () => {
+          try {
+            const pdf = await PDFLib.PDFDocument.create();
+            const mode = ws.querySelector('#i2pSize').value;
+            for (const f of files) {
+              const imgUrl = URL.createObjectURL(f);
+              const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = imgUrl; });
+              const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+              const ctx = c.getContext('2d'); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(img, 0, 0);
+              URL.revokeObjectURL(imgUrl);
+              const jpgBytes = await fetch(c.toDataURL('image/jpeg', 0.92)).then(r => r.arrayBuffer());
+              const emb = await pdf.embedJpg(jpgBytes);
+              if (mode === 'fit') {
+                const page = pdf.addPage([img.width, img.height]);
+                page.drawImage(emb, { x: 0, y: 0, width: img.width, height: img.height });
+              } else {
+                const [pw, ph] = mode === 'a4' ? [595, 842] : [612, 792];
+                const page = pdf.addPage([pw, ph]);
+                const pad = 24, scale = Math.min((pw - pad * 2) / img.width, (ph - pad * 2) / img.height);
+                const w = img.width * scale, h = img.height * scale;
+                page.drawImage(emb, { x: (pw - w) / 2, y: (ph - h) / 2, width: w, height: h });
+              }
+            }
+            downloadBlob(new Blob([await pdf.save()], { type: 'application/pdf' }), 'images.pdf');
+            showToast('Images converted to PDF!', 'success');
+          } catch (e) { showToast('Conversion failed: ' + e.message, 'error'); }
+        };
+      },
+
+      'pdf-to-img': (ws) => {
+        let buf = null;
+        ws.innerHTML = `
+          ${dropZoneHTML('p2iIn', '.pdf', 'Upload a PDF to convert pages to images')}
+          <div id="p2iCtrl" class="hidden space-y-3">
+            <div class="flex flex-wrap gap-3 text-xs">
+              <select id="p2iFmt" class="px-3 py-2 border dark:bg-neutral-800 dark:border-neutral-700 font-bold"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select>
+              <select id="p2iScale" class="px-3 py-2 border dark:bg-neutral-800 dark:border-neutral-700 font-bold"><option value="1.5">Standard (1.5x)</option><option value="2">HD (2x)</option></select>
+            </div>
+            <button id="p2iGo" class="w-full py-3 bg-rose-600 text-white font-bold text-sm">Convert All Pages & Download ZIP</button>
+          </div>
+        `;
+        bindDropZone(ws, 'p2iIn', async fs => { buf = await fs[0].arrayBuffer(); ws.querySelector('#p2iCtrl').classList.remove('hidden'); });
+        ws.querySelector('#p2iGo').onclick = async () => {
+          try {
+            const pdfJs = await loadPdfJs(buf), fmt = ws.querySelector('#p2iFmt').value, sc = +ws.querySelector('#p2iScale').value;
+            const ext = fmt === 'image/png' ? 'png' : 'jpg', zip = new JSZip();
+            for (let i = 1; i <= pdfJs.numPages; i++) {
+              const c = await renderPdfPage(pdfJs, i, sc);
+              const blob = await new Promise(res => c.toBlob(res, fmt, 0.92));
+              zip.file(`page-${i}.${ext}`, blob);
+            }
+            downloadBlob(await zip.generateAsync({ type: 'blob' }), `pdf-images-${ext}.zip`);
+            showToast('PDF pages exported as ZIP!', 'success');
+          } catch (e) { showToast('Export failed: ' + e.message, 'error'); }
+        };
+      },
+
+      'pdf-to-text': (ws) => {
+        ws.innerHTML = `
+          ${dropZoneHTML('p2tIn', '.pdf', 'Upload a PDF to extract text')}
+          <textarea id="p2tOut" rows="8" placeholder="Extracted text will appear here..." class="w-full p-3 border dark:bg-neutral-800 dark:border-neutral-700 text-sm"></textarea>
+          <div class="flex flex-wrap gap-2">
+            <button id="p2tCopy" class="px-4 py-2 bg-neutral-900 dark:bg-neutral-700 text-white text-xs font-bold">Copy Text</button>
+            <button id="p2tDl" class="px-4 py-2 bg-rose-600 text-white text-xs font-bold">Download .TXT</button>
+            <button id="p2tWrite" class="px-4 py-2 bg-orange-600 text-white text-xs font-bold">Open in Document Writer</button>
+          </div>
+        `;
+        bindDropZone(ws, 'p2tIn', async fs => {
+          try {
+            const pdfJs = await loadPdfJs(await fs[0].arrayBuffer());
+            let full = '';
+            for (let i = 1; i <= pdfJs.numPages; i++) {
+              const page = await pdfJs.getPage(i);
+              const tc = await page.getTextContent();
+              full += `--- Page ${i} ---\n` + tc.items.map(it => it.str).join(' ') + '\n\n';
+            }
+            ws.querySelector('#p2tOut').value = full.trim();
+            showToast('Text extracted!', 'success');
+          } catch (e) { showToast('Failed to read PDF text.', 'error'); }
+        });
+        ws.querySelector('#p2tCopy').onclick = () => copyTextSafe(ws.querySelector('#p2tOut').value);
+        ws.querySelector('#p2tDl').onclick = () => downloadBlob(new Blob([ws.querySelector('#p2tOut').value], { type: 'text/plain' }), 'extracted.txt');
+        ws.querySelector('#p2tWrite').onclick = () => openInWriter(ws.querySelector('#p2tOut').value);
+      },
+
+      'text-to-pdf': (ws) => {
+        ws.innerHTML = `
+          <input id="t2pTitle" type="text" placeholder="Document Title (optional)" class="w-full px-3 py-2 border dark:bg-neutral-800 dark:border-neutral-700 text-sm font-bold" />
+          <textarea id="t2pBody" rows="9" placeholder="Type or paste your text here..." class="w-full p-3 border dark:bg-neutral-800 dark:border-neutral-700 text-sm"></textarea>
+          <button id="t2pGo" class="w-full py-3 bg-rose-600 text-white font-bold text-sm">Generate & Download PDF</button>
+        `;
+        ws.querySelector('#t2pGo').onclick = async () => {
+          try {
+            const title = sanitizeWinAnsi(ws.querySelector('#t2pTitle').value);
+            const body = sanitizeWinAnsi(ws.querySelector('#t2pBody').value || 'Empty document');
+            const pdf = await PDFLib.PDFDocument.create();
+            const font = await pdf.embedFont(PDFLib.StandardFonts.Helvetica);
+            const bold = await pdf.embedFont(PDFLib.StandardFonts.HelveticaBold);
+            let page = pdf.addPage([595, 842]), y = 795;
+            if (title) { page.drawText(title, { x: 45, y, size: 18, font: bold }); y -= 30; }
+            for (const para of body.split('\n')) {
+              const words = para.split(' '); let line = '';
+              for (const w of words) {
+                const test = line ? line + ' ' + w : w;
+                if (font.widthOfTextAtSize(test, 11) > 505) {
+                  if (y < 55) { page = pdf.addPage([595, 842]); y = 795; }
+                  page.drawText(line, { x: 45, y, size: 11, font }); y -= 16; line = w;
+                } else line = test;
+              }
+              if (y < 55) { page = pdf.addPage([595, 842]); y = 795; }
+              page.drawText(line, { x: 45, y, size: 11, font }); y -= 16;
+            }
+            downloadBlob(new Blob([await pdf.save()], { type: 'application/pdf' }), 'text-document.pdf');
+            showToast('PDF created!', 'success');
+          } catch (e) { showToast('PDF error: ' + e.message, 'error'); }
+        };
+      },
+
+      'rotate-pdf': (ws) => {
+        let buf = null, angle = 90;
+        ws.innerHTML = `
+          ${dropZoneHTML('rtIn', '.pdf', 'Upload a PDF to rotate')}
+          <div id="rtCtrl" class="hidden space-y-3">
+            <div class="flex gap-2">
+              <button data-a="90" class="rtBtn flex-1 py-2 bg-rose-600 text-white font-bold text-xs">90° CW</button>
+              <button data-a="180" class="rtBtn flex-1 py-2 bg-neutral-200 dark:bg-neutral-800 font-bold text-xs">180°</button>
+              <button data-a="270" class="rtBtn flex-1 py-2 bg-neutral-200 dark:bg-neutral-800 font-bold text-xs">270° CW</button>
+            </div>
+            <button id="rtGo" class="w-full py-3 bg-rose-600 text-white font-bold text-sm">Rotate & Download PDF</button>
+          </div>
+        `;
+        ws.querySelectorAll('.rtBtn').forEach(b => b.onclick = () => {
+          angle = +b.dataset.a;
+          ws.querySelectorAll('.rtBtn').forEach(x => x.className = 'rtBtn flex-1 py-2 bg-neutral-200 dark:bg-neutral-800 font-bold text-xs');
+          b.className = 'rtBtn flex-1 py-2 bg-rose-600 text-white font-bold text-xs';
+        });
+        bindDropZone(ws, 'rtIn', async fs => { buf = await fs[0].arrayBuffer(); ws.querySelector('#rtCtrl').classList.remove('hidden'); });
+        ws.querySelector('#rtGo').onclick = async () => {
+          const doc = await loadPdfLib(buf);
+          doc.getPages().forEach(p => p.setRotation(PDFLib.degrees((p.getRotation().angle + angle) % 360)));
+          downloadBlob(new Blob([await doc.save()], { type: 'application/pdf' }), 'rotated.pdf');
+          showToast('PDF rotated!', 'success');
+        };
+      },
+
+      'page-numbers': (ws) => {
+        let buf = null;
+        ws.innerHTML = `
+          ${dropZoneHTML('pnIn', '.pdf', 'Upload a PDF to add page numbers')}
+          <div id="pnCtrl" class="hidden space-y-3">
+            <select id="pnPos" class="w-full px-3 py-2 border dark:bg-neutral-800 dark:border-neutral-700 text-sm">
+              <option value="bc">Bottom Center</option>
+              <option value="br">Bottom Right</option>
+              <option value="tc">Top Center</option>
+            </select>
+            <button id="pnGo" class="w-full py-3 bg-rose-600 text-white font-bold text-sm">Stamp Page Numbers</button>
+          </div>
+        `;
+        bindDropZone(ws, 'pnIn', async fs => { buf = await fs[0].arrayBuffer(); ws.querySelector('#pnCtrl').classList.remove('hidden'); });
+        ws.querySelector('#pnGo').onclick = async () => {
+          const doc = await loadPdfLib(buf), font = await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+          const pos = ws.querySelector('#pnPos').value, pages = doc.getPages();
+          pages.forEach((p, i) => {
+            const { width, height } = p.getSize(), txt = `${i + 1} / ${pages.length}`;
+            const tw = font.widthOfTextAtSize(txt, 10);
+            const x = pos === 'br' ? width - tw - 28 : (width - tw) / 2;
+            const y = pos === 'tc' ? height - 24 : 18;
+            p.drawText(txt, { x, y, size: 10, font, color: PDFLib.rgb(0.25, 0.25, 0.25) });
+          });
+          downloadBlob(new Blob([await doc.save()], { type: 'application/pdf' }), 'numbered.pdf');
+          showToast('Page numbers added!', 'success');
+        };
+      },
+
+      'add-watermark': (ws) => {
+        let buf = null;
+        ws.innerHTML = `
+          ${dropZoneHTML('wmIn', '.pdf', 'Upload a PDF to add text watermark')}
+          <div id="wmCtrl" class="hidden space-y-3">
+            <input id="wmText" value="CONFIDENTIAL" class="w-full px-3 py-2 border dark:bg-neutral-800 dark:border-neutral-700 text-sm font-bold" />
+            <label class="block text-xs font-bold">Opacity: <span id="wmOpV">0.25</span>
+              <input id="wmOp" type="range" min="0.1" max="0.8" step="0.05" value="0.25" class="w-full accent-rose-600" />
+            </label>
+            <button id="wmGo" class="w-full py-3 bg-rose-600 text-white font-bold text-sm">Apply Watermark & Download</button>
+          </div>
+        `;
+        ws.querySelector('#wmOp').oninput = e => ws.querySelector('#wmOpV').textContent = e.target.value;
+        bindDropZone(ws, 'wmIn', async fs => { buf = await fs[0].arrayBuffer(); ws.querySelector('#wmCtrl').classList.remove('hidden'); });
+        ws.querySelector('#wmGo').onclick = async () => {
+          const doc = await loadPdfLib(buf), font = await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+          const txt = sanitizeWinAnsi(ws.querySelector('#wmText').value || 'WATERMARK'), op = +ws.querySelector('#wmOp').value;
+          doc.getPages().forEach(p => {
+            const { width, height } = p.getSize();
+            p.drawText(txt, { x: width * 0.2, y: height * 0.45, size: 42, font, color: PDFLib.rgb(0.85, 0.1, 0.25), opacity: op, rotate: PDFLib.degrees(35) });
+          });
+          downloadBlob(new Blob([await doc.save()], { type: 'application/pdf' }), 'watermarked.pdf');
+          showToast('Watermark applied!', 'success');
+        };
+      },
+
+      'sign-pdf': (ws) => {
+        let buf = null, drawing = false;
+        ws.innerHTML = `
+          ${dropZoneHTML('sgIn', '.pdf', 'Upload a PDF to sign (placed on last page)')}
+          <div id="sgCtrl" class="hidden space-y-3">
+            <p class="text-xs font-bold">Draw your signature below:</p>
+            <canvas id="sgCanvas" width="500" height="140" class="w-full h-36 border border-neutral-300 dark:border-neutral-700 bg-white touch-none cursor-crosshair"></canvas>
+            <div class="flex gap-2">
+              <button id="sgClr" class="px-4 py-2 bg-neutral-200 dark:bg-neutral-800 text-xs font-bold">Clear</button>
+              <button id="sgGo" class="flex-1 py-2.5 bg-rose-600 text-white font-bold text-sm">Place Signature & Download PDF</button>
+            </div>
+          </div>
+        `;
+        const canvas = ws.querySelector('#sgCanvas'), ctx = canvas.getContext('2d');
+        ctx.strokeStyle = '#111111'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+        const pos = e => {
+          const r = canvas.getBoundingClientRect();
+          const pt = e.touches ? e.touches[0] : e;
+          return { x: (pt.clientX - r.left) * (canvas.width / r.width), y: (pt.clientY - r.top) * (canvas.height / r.height) };
+        };
+        const start = e => { drawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+        const move = e => { if (!drawing) return; e.preventDefault(); const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+        const end = () => { drawing = false; };
+        canvas.addEventListener('mousedown', start); canvas.addEventListener('mousemove', move); window.addEventListener('mouseup', end);
+        canvas.addEventListener('touchstart', start, { passive: false }); canvas.addEventListener('touchmove', move, { passive: false }); window.addEventListener('touchend', end);
+        activeCleanup = () => { window.removeEventListener('mouseup', end); window.removeEventListener('touchend', end); };
+        ws.querySelector('#sgClr').onclick = () => ctx.clearRect(0, 0, canvas.width, canvas.height);
+        bindDropZone(ws, 'sgIn', async fs => { buf = await fs[0].arrayBuffer(); ws.querySelector('#sgCtrl').classList.remove('hidden'); });
+        ws.querySelector('#sgGo').onclick = async () => {
+          const doc = await loadPdfLib(buf), pngBytes = await fetch(canvas.toDataURL('image/png')).then(r => r.arrayBuffer());
+          const emb = await doc.embedPng(pngBytes), pages = doc.getPages(), p = pages[pages.length - 1];
+          p.drawImage(emb, { x: p.getWidth() - 180, y: 36, width: 150, height: 42 });
+          downloadBlob(new Blob([await doc.save()], { type: 'application/pdf' }), 'signed.pdf');
+          showToast('PDF signed!', 'success');
+        };
+      },
+
+      'crop-pdf': (ws) => {
+        let buf = null;
+        ws.innerHTML = `
+          ${dropZoneHTML('crIn', '.pdf', 'Upload a PDF to trim margins')}
+          <div id="crCtrl" class="hidden space-y-3">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+              <label class="font-bold">Top (pt)<input id="crT" type="number" value="20" min="0" class="w-full mt-1 px-2 py-1.5 border dark:bg-neutral-800" /></label>
+              <label class="font-bold">Bottom (pt)<input id="crB" type="number" value="20" min="0" class="w-full mt-1 px-2 py-1.5 border dark:bg-neutral-800" /></label>
+              <label class="font-bold">Left (pt)<input id="crL" type="number" value="20" min="0" class="w-full mt-1 px-2 py-1.5 border dark:bg-neutral-800" /></label>
+              <label class="font-bold">Right (pt)<input id="crR" type="number" value="20" min="0" class="w-full mt-1 px-2 py-1.5 border dark:bg-neutral-800" /></label>
+            </div>
+            <button id="crGo" class="w-full py-3 bg-rose-600 text-white font-bold text-sm">Crop Margins & Download</button>
+          </div>
+        `;
+        bindDropZone(ws, 'crIn', async fs => { buf = await fs[0].arrayBuffer(); ws.querySelector('#crCtrl').classList.remove('hidden'); });
+        ws.querySelector('#crGo').onclick = async () => {
+          const t = +ws.querySelector('#crT').value || 0, b = +ws.querySelector('#crB').value || 0;
+          const l = +ws.querySelector('#crL').value || 0, r = +ws.querySelector('#crR').value || 0;
+          const doc = await loadPdfLib(buf);
+          for (const p of doc.getPages()) {
+            const { width, height } = p.getSize();
+            if (l + r >= width - 20 || t + b >= height - 20) return showToast('Margins too large for page size!', 'warning');
+            p.setCropBox(l, b, width - l - r, height - t - b);
+          }
+          downloadBlob(new Blob([await doc.save()], { type: 'application/pdf' }), 'cropped.pdf');
+          showToast('Margins cropped!', 'success');
+        };
+      },
+
+      'compress-pdf': (ws) => {
+        let buf = null, origSize = 0;
+        ws.innerHTML = `
+          ${dropZoneHTML('cmIn', '.pdf', 'Upload a PDF to compress')}
+          <div id="cmCtrl" class="hidden space-y-3">
+            <select id="cmMode" class="w-full px-3 py-2 border dark:bg-neutral-800 dark:border-neutral-700 text-sm font-bold">
+              <option value="0.45">Extreme Compression (Smallest)</option>
+              <option value="0.65" selected>Recommended (Balanced)</option>
+              <option value="0.82">High Quality</option>
+            </select>
+            <p id="cmStat" class="text-xs font-bold text-amber-700 dark:text-amber-400"></p>
+            <button id="cmGo" class="w-full py-3 bg-rose-600 text-white font-bold text-sm">Compress & Download PDF</button>
+          </div>
+        `;
+        bindDropZone(ws, 'cmIn', async fs => {
+          buf = await fs[0].arrayBuffer(); origSize = fs[0].size;
+          ws.querySelector('#cmStat').textContent = `Original size: ${(origSize / 1024).toFixed(1)} KB`;
+          ws.querySelector('#cmCtrl').classList.remove('hidden');
+        });
+        ws.querySelector('#cmGo').onclick = async () => {
+          try {
+            const q = +ws.querySelector('#cmMode').value, pdfJs = await loadPdfJs(buf);
+            const out = await PDFLib.PDFDocument.create();
+            for (let i = 1; i <= pdfJs.numPages; i++) {
+              const c = await renderPdfPage(pdfJs, i, q < 0.5 ? 0.9 : 1.15);
+              const bytes = await fetch(c.toDataURL('image/jpeg', q)).then(r => r.arrayBuffer());
+              const emb = await out.embedJpg(bytes), p = out.addPage([c.width, c.height]);
+              p.drawImage(emb, { x: 0, y: 0, width: c.width, height: c.height });
+            }
+            const saved = await out.save();
+            const pct = Math.max(0, Math.round((1 - saved.byteLength / origSize) * 100));
+            ws.querySelector('#cmStat').textContent = `Compressed: ${(saved.byteLength / 1024).toFixed(1)} KB (${pct}% smaller)`;
+            downloadBlob(new Blob([saved], { type: 'application/pdf' }), 'compressed.pdf');
+            showToast('PDF compressed!', 'success');
+          } catch (e) { showToast('Compression failed: ' + e.message, 'error'); }
+        };
+      },
+
+      'grayscale-pdf': (ws) => {
+        let buf = null;
+        ws.innerHTML = `
+          ${dropZoneHTML('gsIn', '.pdf', 'Upload a PDF to convert to Grayscale')}
+          <button id="gsGo" class="hidden w-full py-3 bg-rose-600 text-white font-bold text-sm">Convert to Grayscale PDF</button>
+        `;
+        bindDropZone(ws, 'gsIn', async fs => { buf = await fs[0].arrayBuffer(); ws.querySelector('#gsGo').classList.remove('hidden'); });
+        ws.querySelector('#gsGo').onclick = async () => {
+          const pdfJs = await loadPdfJs(buf), out = await PDFLib.PDFDocument.create();
+          for (let i = 1; i <= pdfJs.numPages; i++) {
+            const c = await renderPdfPage(pdfJs, i, 1.3), ctx = c.getContext('2d');
+            const imgD = ctx.getImageData(0, 0, c.width, c.height), d = imgD.data;
+            for (let j = 0; j < d.length; j += 4) { const g = 0.299 * d[j] + 0.587 * d[j + 1] + 0.114 * d[j + 2]; d[j] = d[j + 1] = d[j + 2] = g; }
+            ctx.putImageData(imgD, 0, 0);
+            const emb = await out.embedJpg(await fetch(c.toDataURL('image/jpeg', 0.85)).then(r => r.arrayBuffer()));
+            const p = out.addPage([c.width, c.height]); p.drawImage(emb, { x: 0, y: 0, width: c.width, height: c.height });
+          }
+          downloadBlob(new Blob([await out.save()], { type: 'application/pdf' }), 'grayscale.pdf');
+          showToast('Grayscale PDF ready!', 'success');
+        };
+      },
+
+      'flatten-pdf': (ws) => {
+        let buf = null;
+        ws.innerHTML = `
+          ${dropZoneHTML('flIn', '.pdf', 'Upload a PDF to flatten into locked raster pages')}
+          <button id="flGo" class="hidden w-full py-3 bg-rose-600 text-white font-bold text-sm">Flatten & Download PDF</button>
+        `;
+        bindDropZone(ws, 'flIn', async fs => { buf = await fs[0].arrayBuffer(); ws.querySelector('#flGo').classList.remove('hidden'); });
+        ws.querySelector('#flGo').onclick = async () => {
+          const pdfJs = await loadPdfJs(buf), out = await PDFLib.PDFDocument.create();
+          for (let i = 1; i <= pdfJs.numPages; i++) {
+            const c = await renderPdfPage(pdfJs, i, 1.5);
+            const emb = await out.embedJpg(await fetch(c.toDataURL('image/jpeg', 0.9)).then(r => r.arrayBuffer()));
+            const p = out.addPage([c.width, c.height]); p.drawImage(emb, { x: 0, y: 0, width: c.width, height: c.height });
+          }
+          downloadBlob(new Blob([await out.save()], { type: 'application/pdf' }), 'flattened.pdf');
+          showToast('PDF flattened!', 'success');
+        };
+      },
+
+      'edit-metadata': (ws) => {
+        let buf = null;
+        ws.innerHTML = `
+          ${dropZoneHTML('mdIn', '.pdf', 'Upload a PDF to edit metadata')}
+          <div id="mdCtrl" class="hidden space-y-2.5 text-xs">
+            <input id="mdT" placeholder="Title" class="w-full px-3 py-2 border dark:bg-neutral-800 dark:border-neutral-700" />
+            <input id="mdA" placeholder="Author" class="w-full px-3 py-2 border dark:bg-neutral-800 dark:border-neutral-700" />
+            <input id="mdS" placeholder="Subject" class="w-full px-3 py-2 border dark:bg-neutral-800 dark:border-neutral-700" />
+            <input id="mdK" placeholder="Keywords (comma separated)" class="w-full px-3 py-2 border dark:bg-neutral-800 dark:border-neutral-700" />
+            <button id="mdGo" class="w-full py-3 bg-rose-600 text-white font-bold text-sm">Save Metadata & Download</button>
+          </div>
+        `;
+        bindDropZone(ws, 'mdIn', async fs => {
+          buf = await fs[0].arrayBuffer();
+          const doc = await loadPdfLib(buf);
+          ws.querySelector('#mdT').value = doc.getTitle() || '';
+          ws.querySelector('#mdA').value = doc.getAuthor() || '';
+          ws.querySelector('#mdS').value = doc.getSubject() || '';
+          ws.querySelector('#mdK').value = doc.getKeywords() || '';
+          ws.querySelector('#mdCtrl').classList.remove('hidden');
+        });
+        ws.querySelector('#mdGo').onclick = async () => {
+          const doc = await loadPdfLib(buf);
+          doc.setTitle(ws.querySelector('#mdT').value);
+          doc.setAuthor(ws.querySelector('#mdA').value);
+          doc.setSubject(ws.querySelector('#mdS').value);
+          doc.setKeywords(ws.querySelector('#mdK').value.split(',').map(s => s.trim()).filter(Boolean));
+          downloadBlob(new Blob([await doc.save()], { type: 'application/pdf' }), 'metadata-updated.pdf');
+          showToast('Metadata updated!', 'success');
+        };
+      },
+
+      'pdf-inspector': (ws) => {
+        ws.innerHTML = `
+          ${dropZoneHTML('inIn', '.pdf', 'Upload a PDF to inspect metadata & preview')}
+          <div id="inOut" class="hidden space-y-3">
+            <div id="inMeta" class="p-3 bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-xs space-y-1"></div>
+            <div id="inPrev" class="flex justify-center bg-neutral-100 dark:bg-neutral-800 p-3 border border-neutral-200 dark:border-neutral-700"></div>
+          </div>
+        `;
+        bindDropZone(ws, 'inIn', async fs => {
+          const buf = await fs[0].arrayBuffer(), doc = await loadPdfLib(buf), pdfJs = await loadPdfJs(buf);
+          const p1 = doc.getPage(0).getSize();
+          ws.querySelector('#inMeta').innerHTML = `
+            <p><b>File:</b> ${escapeHtml(fs[0].name)} (${(fs[0].size / 1024).toFixed(1)} KB)</p>
+            <p><b>Pages:</b> ${doc.getPageCount()} • <b>Page 1 Size:</b> ${Math.round(p1.width)} × ${Math.round(p1.height)} pt</p>
+            <p><b>Title:</b> ${escapeHtml(doc.getTitle() || '—')} • <b>Author:</b> ${escapeHtml(doc.getAuthor() || '—')}</p>
+          `;
+          const c = await renderPdfPage(pdfJs, 1, 0.85);
+          c.className = 'max-w-full h-auto shadow';
+          const prev = ws.querySelector('#inPrev'); prev.innerHTML = ''; prev.appendChild(c);
+          ws.querySelector('#inOut').classList.remove('hidden');
+        });
+      },
+
+      // ---------- SECTION 2: 7 DOCUMENT & TEXT TOOLS ----------
+      'doc-writer': (ws) => {
+        const rawSaved = pendingWriterText
+          ? '<p>' + escapeHtml(pendingWriterText).replace(/\n/g, '<br/>') + '</p>'
+          : (localStorage.getItem('omni_doc_v1') || '<h2>Untitled Document</h2><p>Start writing here...</p>');
+        const saved = sanitizeHtml(rawSaved);
+        pendingWriterText = null;
+        ws.innerHTML = `
+          <div class="flex flex-wrap gap-1.5 pb-2 border-b border-neutral-200 dark:border-neutral-800">
+            <button data-cmd="bold" class="px-2.5 py-1.5 bg-neutral-200 dark:bg-neutral-800 text-xs font-black">B</button>
+            <button data-cmd="italic" class="px-2.5 py-1.5 bg-neutral-200 dark:bg-neutral-800 text-xs italic font-bold">I</button>
+            <button data-cmd="underline" class="px-2.5 py-1.5 bg-neutral-200 dark:bg-neutral-800 text-xs underline font-bold">U</button>
+            <button data-cmd="insertUnorderedList" class="px-2.5 py-1.5 bg-neutral-200 dark:bg-neutral-800 text-xs font-bold">• List</button>
+            <button id="dwTplLetter" class="ml-auto px-2.5 py-1.5 bg-orange-100 dark:bg-orange-950 text-orange-800 dark:text-orange-300 text-xs font-bold">Formal Letter Template</button>
+          </div>
+          <div id="printArea" contenteditable="true" class="min-h-[240px] p-4 border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-950 text-sm focus:outline-none">${saved}</div>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span id="dwStats" class="font-bold text-neutral-500">0 words • 0 chars</span>
+            <div class="flex flex-wrap gap-2">
+              <button id="dwDoc" class="px-3 py-2 bg-orange-600 text-white font-bold">Export .DOC</button>
+              <button id="dwTxt" class="px-3 py-2 bg-neutral-800 text-white font-bold">Export .TXT</button>
+              <button id="dwPrint" class="px-3 py-2 bg-rose-600 text-white font-bold">Print / Save PDF</button>
+            </div>
+          </div>
+        `;
+        const ed = ws.querySelector('#printArea');
+        const upd = () => {
+          const t = ed.innerText.trim();
+          const w = t ? t.split(/\s+/).length : 0;
+          ws.querySelector('#dwStats').textContent = `${w} words • ${t.length} chars (Auto-saved)`;
+          try { localStorage.setItem('omni_doc_v1', ed.innerHTML); } catch (e) {}
+        };
+        ed.oninput = upd; upd();
+        ws.querySelectorAll('[data-cmd]').forEach(b => b.onclick = () => { document.execCommand(b.dataset.cmd, false, null); ed.focus(); upd(); });
+        ws.querySelector('#dwTplLetter').onclick = () => {
+          ed.innerHTML = `<p>Date: ${new Date().toLocaleDateString()}</p><p><b>To, The Manager,</b></p><p><b>Subject:</b> Formal Application</p><p>Dear Sir/Madam,</p><p>I am writing to formally request...</p><p>Sincerely,<br/>Your Name</p>`;
+          upd();
+        };
+        ws.querySelector('#dwDoc').onclick = () => downloadBlob(new Blob([`<html><body>${sanitizeHtml(ed.innerHTML)}</body></html>`], { type: 'application/msword' }), 'document.doc');
+        ws.querySelector('#dwTxt').onclick = () => downloadBlob(new Blob([ed.innerText], { type: 'text/plain' }), 'document.txt');
+        ws.querySelector('#dwPrint').onclick = () => window.print();
+      },
+
+      'resume-builder': (ws) => {
+        ws.innerHTML = `
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="space-y-2.5 text-xs">
+              <input id="rName" value="Aarav Sharma" placeholder="Full Name" class="w-full px-3 py-2 border dark:bg-neutral-800 dark:border-neutral-700 font-bold" />
+              <input id="rRole" value="Full-Stack Web Developer" placeholder="Job Title" class="w-full px-3 py-2 border dark:bg-neutral-800 dark:border-neutral-700" />
+              <input id="rContact" value="aarav@email.com • +91 98765 43210 • Pune, India" placeholder="Contact Info" class="w-full px-3 py-2 border dark:bg-neutral-800 dark:border-neutral-700" />
+              <textarea id="rExp" rows="4" placeholder="Experience" class="w-full p-2.5 border dark:bg-neutral-800 dark:border-neutral-700">Software Engineer — TechCorp (2023–Present)\n• Built fast web apps serving 50k+ monthly users.</textarea>
+              <input id="rEdu" value="B.Tech in Computer Science — Pune University (2023)" placeholder="Education" class="w-full px-3 py-2 border dark:bg-neutral-800 dark:border-neutral-700" />
+              <input id="rSkills" value="JavaScript, React, Next.js, Python, Tailwind CSS, SQL" placeholder="Skills" class="w-full px-3 py-2 border dark:bg-neutral-800 dark:border-neutral-700" />
+              <button id="rPrint" class="w-full py-2.5 bg-orange-600 text-white font-bold text-sm">Print / Save as ATS PDF</button>
+            </div>
+            <div id="printArea" class="p-6 bg-white text-neutral-900 border border-neutral-300 space-y-3 text-xs leading-relaxed"></div>
+          </div>
+        `;
+        const render = () => {
+          ws.querySelector('#printArea').innerHTML = `
+            <div class="border-b-2 border-neutral-900 pb-2">
+              <h1 class="text-2xl font-black">${escapeHtml(ws.querySelector('#rName').value)}</h1>
+              <p class="text-sm font-bold text-orange-700">${escapeHtml(ws.querySelector('#rRole').value)}</p>
+              <p class="text-neutral-600 mt-0.5">${escapeHtml(ws.querySelector('#rContact').value)}</p>
+            </div>
+            <div><h3 class="font-black uppercase tracking-wider text-[11px] mb-1">Experience</h3><p class="whitespace-pre-line">${escapeHtml(ws.querySelector('#rExp').value)}</p></div>
+            <div><h3 class="font-black uppercase tracking-wider text-[11px] mb-1">Education</h3><p>${escapeHtml(ws.querySelector('#rEdu').value)}</p></div>
+            <div><h3 class="font-black uppercase tracking-wider text-[11px] mb-1">Skills</h3><p>${escapeHtml(ws.querySelector('#rSkills').value)}</p></div>
+          `;
+        };
+        ws.querySelectorAll('input,textarea').forEach(el => el.oninput = render);
+        ws.querySelector('#rPrint').onclick = () => window.print();
+        render();
+      },
+
+      'markdown-editor': (ws) => {
+        ws.innerHTML = `
+          <div class="grid md:grid-cols-2 gap-3">
+            <textarea id="mkIn" rows="10" class="w-full p-3 border dark:bg-neutral-800 dark:border-neutral-700 font-mono text-xs"># Hello Markdown\n\nWrite **bold**, *italic*, or lists:\n- Item 1\n- Item 2</textarea>
+            <div id="mkOut" class="p-3 border border-neutral-200 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-950 prose prose-sm dark:prose-invert max-w-none overflow-y-auto max-h-64 text-sm"></div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="mkCopy" class="px-4 py-2 bg-neutral-900 dark:bg-neutral-700 text-white text-xs font-bold">Copy HTML</button>
+            <button id="mkMd" class="px-4 py-2 bg-orange-600 text-white text-xs font-bold">Download .MD</button>
+            <button id="mkHtml" class="px-4 py-2 bg-rose-600 text-white text-xs font-bold">Download .HTML</button>
+          </div>
+        `;
+        const render = () => {
+          const val = ws.querySelector('#mkIn').value;
+          ws.querySelector('#mkOut').innerHTML = window.marked ? sanitizeHtml(marked.parse(val)) : escapeHtml(val);
+        };
+        ws.querySelector('#mkIn').oninput = render; render();
+        ws.querySelector('#mkCopy').onclick = () => copyTextSafe(ws.querySelector('#mkOut').innerHTML);
+        ws.querySelector('#mkMd').onclick = () => downloadBlob(new Blob([ws.querySelector('#mkIn').value], { type: 'text/markdown' }), 'readme.md');
+        ws.querySelector('#mkHtml').onclick = () => downloadBlob(new Blob([ws.querySelector('#mkOut').innerHTML], { type: 'text/html' }), 'readme.html');
+      },
+
+      'word-counter': (ws) => {
+        ws.innerHTML = `
+          <textarea id="wcIn" rows="7" placeholder="Paste text here..." class="w-full p-3 border dark:bg-neutral-800 dark:border-neutral-700 text-sm"></textarea>
+          <div id="wcStats" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs"></div>
+          <div class="flex flex-wrap gap-2">
+            <button id="cUp" class="px-3 py-2 bg-orange-600 text-white text-xs font-bold">UPPERCASE</button>
+            <button id="cLo" class="px-3 py-2 bg-orange-600 text-white text-xs font-bold">lowercase</button>
+            <button id="cTi" class="px-3 py-2 bg-orange-600 text-white text-xs font-bold">Title Case</button>
+            <button id="cCl" class="px-3 py-2 bg-neutral-800 text-white text-xs font-bold">Clean Extra Spaces</button>
+            <button id="cCp" class="px-3 py-2 bg-rose-600 text-white text-xs font-bold">Copy</button>
+          </div>
+        `;
+        const inp = ws.querySelector('#wcIn');
+        const upd = () => {
+          const t = inp.value, w = t.trim() ? t.trim().split(/\s+/).length : 0;
+          const s = t.split(/[.!?]+/).filter(x => x.trim()).length;
+          ws.querySelector('#wcStats').innerHTML = `
+            <div class="p-2.5 bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700"><b class="text-base block">${w}</b>Words</div>
+            <div class="p-2.5 bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700"><b class="text-base block">${t.length}</b>Characters</div>
+            <div class="p-2.5 bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700"><b class="text-base block">${s}</b>Sentences</div>
+            <div class="p-2.5 bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700"><b class="text-base block">${Math.max(1, Math.ceil(w / 200))} min</b>Read Time</div>
+          `;
+        };
+        inp.oninput = upd; upd();
+        ws.querySelector('#cUp').onclick = () => { inp.value = inp.value.toUpperCase(); upd(); };
+        ws.querySelector('#cLo').onclick = () => { inp.value = inp.value.toLowerCase(); upd(); };
+        ws.querySelector('#cTi').onclick = () => { inp.value = inp.value.replace(/\w\S*/g, w => w[0].toUpperCase() + w.slice(1).toLowerCase()); upd(); };
+        ws.querySelector('#cCl').onclick = () => { inp.value = inp.value.replace(/\s+/g, ' ').trim(); upd(); };
+        ws.querySelector('#cCp').onclick = () => copyTextSafe(inp.value);
+      },
+
+      'text-diff': (ws) => {
+        ws.innerHTML = `
+          <div class="grid md:grid-cols-2 gap-3">
+            <textarea id="dfA" rows="5" placeholder="Original text..." class="w-full p-2.5 border dark:bg-neutral-800 dark:border-neutral-700 font-mono text-xs">Hello World\nLine Two\nOld Line</textarea>
+            <textarea id="dfB" rows="5" placeholder="Modified text..." class="w-full p-2.5 border dark:bg-neutral-800 dark:border-neutral-700 font-mono text-xs">Hello World\nLine Two\nNew Line</textarea>
+          </div>
+          <button id="dfGo" class="w-full py-2.5 bg-orange-600 text-white font-bold text-sm">Compare Line by Line</button>
+          <div id="dfOut" class="p-3 bg-neutral-50 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 font-mono text-xs space-y-1 max-h-60 overflow-y-auto"></div>
+        `;
+        const run = () => {
+          const a = ws.querySelector('#dfA').value.split('\n'), b = ws.querySelector('#dfB').value.split('\n');
+          const max = Math.max(a.length, b.length);
+          let html = '';
+          for (let i = 0; i < max; i++) {
+            if (a[i] === b[i]) html += `<div class="px-2 py-0.5 text-neutral-500">  ${escapeHtml(a[i] || '')}</div>`;
+            else {
+              if (a[i] !== undefined) html += `<div class="px-2 py-0.5 bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300">- ${escapeHtml(a[i])}</div>`;
+              if (b[i] !== undefined) html += `<div class="px-2 py-0.5 bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">+ ${escapeHtml(b[i])}</div>`;
+            }
+          }
+          ws.querySelector('#dfOut').innerHTML = html;
+        };
+        ws.querySelector('#dfGo').onclick = run; run();
+      },
+
+      'invoice-generator': (ws) => {
+        let rows = [{ desc: 'Website Development', qty: 1, rate: 15000 }];
+        ws.innerHTML = `
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="space-y-2.5 text-xs">
+              <input id="invFrom" value="OmniTools Studio Pvt Ltd" class="w-full px-3 py-2 border dark:bg-neutral-800 dark:border-neutral-700 font-bold" />
+              <input id="invTo" value="Client Name / Company" class="w-full px-3 py-2 border dark:bg-neutral-800 dark:border-neutral-700" />
+              <div class="grid grid-cols-2 gap-2">
+                <input id="invNo" value="INV-2026-001" class="px-3 py-2 border dark:bg-neutral-800 dark:border-neutral-700" />
+                <input id="invTax" type="number" value="18" placeholder="Tax %" class="px-3 py-2 border dark:bg-neutral-800 dark:border-neutral-700" />
+              </div>
+              <div id="invRows" class="space-y-2"></div>
+              <button id="invAdd" class="px-3 py-1.5 bg-neutral-200 dark:bg-neutral-700 font-bold">+ Add Item</button>
+              <button id="invPrint" class="w-full py-2.5 bg-orange-600 text-white font-bold text-sm">Print / Save Invoice PDF</button>
+            </div>
+            <div id="printArea" class="p-6 bg-white text-neutral-900 border border-neutral-300 text-xs space-y-4"></div>
+          </div>
+        `;
+        const renderPrev = () => {
+          const sub = rows.reduce((s, r) => s + r.qty * r.rate, 0);
+          const taxP = +ws.querySelector('#invTax').value || 0, tax = sub * (taxP / 100);
+          ws.querySelector('#printArea').innerHTML = `
+            <div class="flex justify-between border-b pb-3">
+              <div><h2 class="text-lg font-black">${escapeHtml(ws.querySelector('#invFrom').value)}</h2><p class="text-neutral-500">Bill To: ${escapeHtml(ws.querySelector('#invTo').value)}</p></div>
+              <div class="text-right"><p class="font-bold text-orange-700">${escapeHtml(ws.querySelector('#invNo').value)}</p><p>${new Date().toLocaleDateString()}</p></div>
+            </div>
+            <table class="w-full text-left border-collapse">
+              <thead><tr class="border-b"><th class="py-1.5">Item</th><th>Qty</th><th>Rate</th><th class="text-right">Amount</th></tr></thead>
+              <tbody>${rows.map(r => `<tr class="border-b"><td class="py-1.5">${escapeHtml(r.desc)}</td><td>${r.qty}</td><td>₹${r.rate}</td><td class="text-right">₹${(r.qty * r.rate).toFixed(2)}</td></tr>`).join('')}</tbody>
+            </table>
+            <div class="text-right space-y-1">
+              <p>Subtotal: <b>₹${sub.toFixed(2)}</b></p>
+              <p>Tax (${taxP}%): <b>₹${tax.toFixed(2)}</b></p>
+              <p class="text-base font-black text-orange-700">Total: ₹${(sub + tax).toFixed(2)}</p>
+            </div>
+          `;
+        };
+        const renderInputs = () => {
+          const wrap = ws.querySelector('#invRows');
+          wrap.innerHTML = rows.map((r, i) => `
+            <div class="flex gap-1.5">
+              <input data-d="${i}" value="${escapeHtml(r.desc)}" class="flex-1 px-2 py-1.5 border dark:bg-neutral-800 dark:border-neutral-700" />
+              <input data-q="${i}" type="number" value="${r.qty}" class="w-14 px-2 py-1.5 border dark:bg-neutral-800 dark:border-neutral-700" />
+              <input data-r="${i}" type="number" value="${r.rate}" class="w-20 px-2 py-1.5 border dark:bg-neutral-800 dark:border-neutral-700" />
+              <button data-del="${i}" class="px-2 bg-rose-600 text-white font-bold">✕</button>
+            </div>
+          `).join('');
+          wrap.querySelectorAll('[data-d]').forEach(el => el.oninput = () => { rows[+el.dataset.d].desc = el.value; renderPrev(); });
+          wrap.querySelectorAll('[data-q]').forEach(el => el.oninput = () => { rows[+el.dataset.q].qty = +el.value || 0; renderPrev(); });
+          wrap.querySelectorAll('[data-r]').forEach(el => el.oninput = () => { rows[+el.dataset.r].rate = +el.value || 0; renderPrev(); });
+          wrap.querySelectorAll('[data-del]').forEach(el => el.onclick = () => { if (rows.length > 1) { rows.splice(+el.dataset.del, 1); renderInputs(); } });
+          renderPrev();
+        };
+        ['#invFrom', '#invTo', '#invNo', '#invTax'].forEach(sel => ws.querySelector(sel).oninput = renderPrev);
+        ws.querySelector('#invAdd').onclick = () => { rows.push({ desc: 'New Item', qty: 1, rate: 500 }); renderInputs(); };
+        ws.querySelector('#invPrint').onclick = () => window.print();
+        renderInputs();
+      },
+
+      'speech-to-text': (ws) => {
+        let rec = null;
+        ws.innerHTML = `
+          <div class="flex flex-wrap gap-2 items-center">
+            <select id="stLang" class="px-3 py-2 border dark:bg-neutral-800 dark:border-neutral-700 text-xs font-bold">
+              <option value="en-IN">English (India)</option><option value="en-US">English (US)</option><option value="hi-IN">Hindi (हिन्दी)</option>
+            </select>
+            <button id="stStart" class="px-4 py-2 bg-orange-600 text-white text-xs font-bold">Start Listening</button>
+            <button id="stStop" class="px-4 py-2 bg-rose-600 text-white text-xs font-bold">Stop</button>
+            <button id="stWrite" class="ml-auto px-4 py-2 bg-amber-600 text-white text-xs font-bold">Open in Writer</button>
+          </div>
+          <textarea id="stOut" rows="8" placeholder="Speak into your microphone..." class="w-full p-3 border dark:bg-neutral-800 dark:border-neutral-700 text-sm"></textarea>
+        `;
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        ws.querySelector('#stStart').onclick = () => {
+          if (!SR) return showToast('Speech Recognition not supported in this browser.', 'warning');
+          rec = new SR(); rec.continuous = true; rec.interimResults = true; rec.lang = ws.querySelector('#stLang').value;
+          rec.onresult = e => {
+            let txt = '';
+            for (let i = 0; i < e.results.length; i++) txt += e.results[i][0].transcript;
+            ws.querySelector('#stOut').value = txt;
+          };
+          rec.start(); showToast('Listening...', 'info');
+        };
+        ws.querySelector('#stStop').onclick = () => { if (rec) rec.stop(); showToast('Stopped.', 'info'); };
+        ws.querySelector('#stWrite').onclick = () => openInWriter(ws.querySelector('#stOut').value);
+        activeCleanup = () => { if (rec) try { rec.stop(); } catch (e) {} };
+      },
+
+      // ---------- SECTION 3: 7 VIDEO & AUDIO TOOLS ----------
+      'video-trimmer': (ws) => {
+        let vidUrl = null, recorder = null;
+        ws.innerHTML = `
+          ${dropZoneHTML('vtIn', 'video/*', 'Upload a video to trim')}
+          <div id="vtWrap" class="hidden space-y-3">
+            <video id="vtVid" controls class="w-full max-h-64 bg-black"></video>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <label class="font-bold">Start (sec)<input id="vtS" type="number" value="0" min="0" step="0.5" class="w-full mt-1 px-2 py-1.5 border dark:bg-neutral-800" /></label>
+              <label class="font-bold">End (sec)<input id="vtE" type="number" value="5" min="0.5" step="0.5" class="w-full mt-1 px-2 py-1.5 border dark:bg-neutral-800" /></label>
+            </div>
+            <button id="vtGo" class="w-full py-3 bg-purple-600 text-white font-bold text-sm">Record & Export Trimmed Clip (.WEBM)</button>
+          </div>
+        `;
+        const vid = ws.querySelector('#vtVid');
+        bindDropZone(ws, 'vtIn', fs => {
+          if (vidUrl) URL.revokeObjectURL(vidUrl);
+          vidUrl = URL.createObjectURL(fs[0]); vid.src = vidUrl;
+          vid.onloadedmetadata = () => { ws.querySelector('#vtE').value = Math.min(10, vid.duration).toFixed(1); };
+          ws.querySelector('#vtWrap').classList.remove('hidden');
+        });
+        ws.querySelector('#vtGo').onclick = () => {
+          const s = +ws.querySelector('#vtS').value || 0, e = +ws.querySelector('#vtE').value || vid.duration;
+          if (e <= s) return showToast('End time must be greater than start time.', 'warning');
+          if (!vid.captureStream) return showToast('captureStream not supported in this browser.', 'warning');
+          const trimChunks = [];
+          const stream = vid.captureStream();
+          recorder = createSafeRecorder(stream);
+          recorder.ondataavailable = ev => { if (ev.data.size) trimChunks.push(ev.data); };
+          recorder.onstop = () => { downloadBlob(new Blob(trimChunks, { type: 'video/webm' }), 'trimmed.webm'); showToast('Trimmed video exported!', 'success'); };
+          vid.currentTime = s; vid.play(); recorder.start();
+          showToast('Recording trimmed segment...', 'info');
+          const check = setInterval(() => {
+            if (vid.currentTime >= e || vid.paused || vid.ended) {
+              clearInterval(check); vid.pause();
+              if (recorder && recorder.state !== 'inactive') recorder.stop();
+            }
+          }, 100);
+        };
+        activeCleanup = () => { if (recorder && recorder.state !== 'inactive') recorder.stop(); if (vidUrl) URL.revokeObjectURL(vidUrl); };
+      },
+
+      'video-snapshot': (ws) => {
+        let url = null;
+        ws.innerHTML = `
+          ${dropZoneHTML('vsIn', 'video/*', 'Upload a video to capture HD frames')}
+          <div id="vsWrap" class="hidden space-y-3">
+            <video id="vsVid" controls class="w-full max-h-64 bg-black"></video>
+            <button id="vsGo" class="w-full py-3 bg-purple-600 text-white font-bold text-sm">Capture Current Frame (.PNG)</button>
+          </div>
+        `;
+        const vid = ws.querySelector('#vsVid');
+        bindDropZone(ws, 'vsIn', fs => {
+          if (url) URL.revokeObjectURL(url);
+          url = URL.createObjectURL(fs[0]); vid.src = url;
+          ws.querySelector('#vsWrap').classList.remove('hidden');
+        });
+        ws.querySelector('#vsGo').onclick = () => {
+          if (!vid.videoWidth) return showToast('Wait for video to load first.', 'warning');
+          const c = document.createElement('canvas'); c.width = vid.videoWidth; c.height = vid.videoHeight;
+          c.getContext('2d').drawImage(vid, 0, 0);
+          c.toBlob(b => { downloadBlob(b, `snapshot-${vid.currentTime.toFixed(1)}s.png`); showToast('Snapshot saved!', 'success'); });
+        };
+        activeCleanup = () => { if (url) URL.revokeObjectURL(url); };
+      },
+
+      'screen-recorder': (ws) => {
+        let stream = null, rec = null;
+        ws.innerHTML = `
+          <div class="flex flex-wrap gap-2">
+            <button id="srStart" class="flex-1 py-3 bg-purple-600 text-white font-bold text-sm">Start Screen Recording</button>
+            <button id="srStop" class="hidden flex-1 py-3 bg-rose-600 text-white font-bold text-sm">Stop & Download (.WEBM)</button>
+          </div>
+          <video id="srPrev" autoplay muted playsinline class="hidden w-full max-h-64 bg-black border border-neutral-300 dark:border-neutral-700"></video>
+        `;
+        const stopAll = () => {
+          if (rec && rec.state !== 'inactive') rec.stop();
+          if (stream) stream.getTracks().forEach(t => t.stop());
+          ws.querySelector('#srStart').classList.remove('hidden');
+          ws.querySelector('#srStop').classList.add('hidden');
+        };
+        ws.querySelector('#srStart').onclick = async () => {
+          try {
+            stream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
+            const prev = ws.querySelector('#srPrev'); prev.srcObject = stream; prev.classList.remove('hidden');
+            const recChunks = [];
+            rec = createSafeRecorder(stream);
+            rec.ondataavailable = e => { if (e.data.size) recChunks.push(e.data); };
+            rec.onstop = () => { downloadBlob(new Blob(recChunks, { type: 'video/webm' }), 'screen-recording.webm'); showToast('Recording saved!', 'success'); };
+            stream.getVideoTracks()[0].onended = stopAll;
+            rec.start();
+            ws.querySelector('#srStart').classList.add('hidden');
+            ws.querySelector('#srStop').classList.remove('hidden');
+          } catch (e) { showToast('Screen capture cancelled or blocked.', 'warning'); }
+        };
+        ws.querySelector('#srStop').onclick = stopAll;
+        activeCleanup = stopAll;
+      },
+
+      'video-mute': (ws) => {
+        let url = null, rec = null;
+        ws.innerHTML = `
+          ${dropZoneHTML('vmIn', 'video/*', 'Upload a video to remove its audio')}
+          <div id="vmWrap" class="hidden space-y-3">
+            <video id="vmVid" controls muted class="w-full max-h-60 bg-black"></video>
+            <button id="vmGo" class="w-full py-3 bg-purple-600 text-white font-bold text-sm">Export Muted Video (.WEBM)</button>
+          </div>
+        `;
+        const vid = ws.querySelector('#vmVid');
+        bindDropZone(ws, 'vmIn', fs => {
+          if (url) URL.revokeObjectURL(url);
+          url = URL.createObjectURL(fs[0]); vid.src = url;
+          ws.querySelector('#vmWrap').classList.remove('hidden');
+        });
+        ws.querySelector('#vmGo').onclick = () => {
+          if (!vid.captureStream) return showToast('captureStream not supported.', 'warning');
+          const vTracks = vid.captureStream().getVideoTracks();
+          const muteChunks = [];
+          rec = createSafeRecorder(new MediaStream(vTracks));
+          rec.ondataavailable = e => { if (e.data.size) muteChunks.push(e.data); };
+          rec.onstop = () => { downloadBlob(new Blob(muteChunks, { type: 'video/webm' }), 'muted-video.webm'); showToast('Muted video exported!', 'success'); };
+          vid.currentTime = 0; vid.play(); rec.start();
+          showToast('Processing muted video...', 'info');
+          vid.onended = () => { if (rec && rec.state !== 'inactive') rec.stop(); };
+        };
+        activeCleanup = () => { if (rec && rec.state !== 'inactive') rec.stop(); if (url) URL.revokeObjectURL(url); };
+      },
+
+      'audio-extractor': (ws) => {
+        let file = null;
+        ws.innerHTML = `
+          ${dropZoneHTML('aeIn', 'video/*,audio/*', 'Upload video or audio to extract WAV & change speed')}
+          <div id="aeCtrl" class="hidden space-y-3">
+            <label class="block text-xs font-bold">Playback Speed: <span id="aeSpV">1.0x</span>
+              <input id="aeSp" type="range" min="0.5" max="2" step="0.1" value="1" class="w-full accent-purple-600" />
+            </label>
+            <button id="aeGo" class="w-full py-3 bg-purple-600 text-white font-bold text-sm">Extract & Download .WAV</button>
+          </div>
+        `;
+        ws.querySelector('#aeSp').oninput = e => ws.querySelector('#aeSpV').textContent = e.target.value + 'x';
+        bindDropZone(ws, 'aeIn', fs => { file = fs[0]; ws.querySelector('#aeCtrl').classList.remove('hidden'); });
+        ws.querySelector('#aeGo').onclick = async () => {
+          try {
+            const ac = new (window.AudioContext || window.webkitAudioContext)();
+            const decoded = await ac.decodeAudioData(await file.arrayBuffer());
+            const rate = +ws.querySelector('#aeSp').value;
+            const outLen = Math.max(1, Math.floor(decoded.length / rate));
+            const off = new OfflineAudioContext(decoded.numberOfChannels, outLen, decoded.sampleRate);
+            const src = off.createBufferSource(); src.buffer = decoded; src.playbackRate.value = rate;
+            src.connect(off.destination); src.start(0);
+            const rendered = await off.startRendering();
+            downloadBlob(audioBufferToWav(rendered), 'extracted-audio.wav');
+            ac.close(); showToast('WAV audio downloaded!', 'success');
+          } catch (e) { showToast('Audio decode failed: ' + e.message, 'error'); }
+        };
+      },
+
+      'audio-cutter': (ws) => {
+        let decoded = null;
+        ws.innerHTML = `
+          ${dropZoneHTML('acIn', 'audio/*', 'Upload audio (MP3/WAV/OGG) to cut')}
+          <div id="acCtrl" class="hidden space-y-3">
+            <p id="acInfo" class="text-xs font-bold text-purple-600"></p>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <label class="font-bold">Start (sec)<input id="acS" type="number" value="0" min="0" step="0.5" class="w-full mt-1 px-2 py-1.5 border dark:bg-neutral-800" /></label>
+              <label class="font-bold">End (sec)<input id="acE" type="number" value="10" min="0.5" step="0.5" class="w-full mt-1 px-2 py-1.5 border dark:bg-neutral-800" /></label>
+            </div>
+            <button id="acGo" class="w-full py-3 bg-purple-600 text-white font-bold text-sm">Cut & Download .WAV</button>
+          </div>
+        `;
+        bindDropZone(ws, 'acIn', async fs => {
+          try {
+            const ac = new (window.AudioContext || window.webkitAudioContext)();
+            decoded = await ac.decodeAudioData(await fs[0].arrayBuffer()); ac.close();
+            ws.querySelector('#acInfo').textContent = `Loaded: ${fs[0].name} (${decoded.duration.toFixed(1)}s)`;
+            ws.querySelector('#acE').value = Math.min(15, decoded.duration).toFixed(1);
+            ws.querySelector('#acCtrl').classList.remove('hidden');
+          } catch (e) { showToast('Could not decode audio.', 'error'); }
+        });
+        ws.querySelector('#acGo').onclick = () => {
+          if (!decoded) return;
+          const s = Math.max(0, +ws.querySelector('#acS').value || 0);
+          const e = Math.min(decoded.duration, +ws.querySelector('#acE').value || decoded.duration);
+          if (e <= s) return showToast('End must be greater than Start.', 'warning');
+          const sr = decoded.sampleRate, startIdx = Math.floor(s * sr), endIdx = Math.floor(e * sr), len = Math.max(1, endIdx - startIdx);
+          const ac = new (window.AudioContext || window.webkitAudioContext)();
+          const out = ac.createBuffer(decoded.numberOfChannels, len, sr);
+          for (let c = 0; c < decoded.numberOfChannels; c++) {
+            out.copyToChannel(decoded.getChannelData(c).subarray(startIdx, startIdx + len), c);
+          }
+          downloadBlob(audioBufferToWav(out), 'cut-ringtone.wav');
+          ac.close(); showToast('Audio cut saved!', 'success');
+        };
+      },
+
+      'voice-recorder': (ws) => {
+        let stream = null, rec = null, raf = null, ac = null;
+        ws.innerHTML = `
+          <canvas id="vrVis" width="560" height="90" class="w-full h-24 bg-neutral-900 border border-neutral-700"></canvas>
+          <div class="flex gap-2">
+            <button id="vrStart" class="flex-1 py-3 bg-purple-600 text-white font-bold text-sm">Start Recording</button>
+            <button id="vrStop" class="hidden flex-1 py-3 bg-rose-600 text-white font-bold text-sm">Stop & Save</button>
+          </div>
+          <audio id="vrPlay" controls class="hidden w-full"></audio>
+        `;
+        const stopAll = () => {
+          if (raf) cancelAnimationFrame(raf);
+          if (rec && rec.state !== 'inactive') rec.stop();
+          if (stream) stream.getTracks().forEach(t => t.stop());
+          if (ac) try { ac.close(); } catch (e) {}
+          ws.querySelector('#vrStart').classList.remove('hidden');
+          ws.querySelector('#vrStop').classList.add('hidden');
+        };
+        ws.querySelector('#vrStart').onclick = async () => {
+          try {
+            stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            const voiceChunks = [];
+            rec = createSafeRecorder(stream);
+            rec.ondataavailable = e => { if (e.data.size) voiceChunks.push(e.data); };
+            rec.onstop = () => {
+              const blob = new Blob(voiceChunks, { type: 'audio/webm' });
+              const p = ws.querySelector('#vrPlay'); p.src = URL.createObjectURL(blob); p.classList.remove('hidden');
+              downloadBlob(blob, 'voice-note.webm'); showToast('Voice saved!', 'success');
+            };
+            ac = new (window.AudioContext || window.webkitAudioContext)();
+            const analyser = ac.createAnalyser(); analyser.fftSize = 64;
+            ac.createMediaStreamSource(stream).connect(analyser);
+            const data = new Uint8Array(analyser.frequencyBinCount);
+            const c = ws.querySelector('#vrVis'), ctx = c.getContext('2d');
+            const draw = () => {
+              raf = requestAnimationFrame(draw);
+              analyser.getByteFrequencyData(data);
+              ctx.fillStyle = '#171717'; ctx.fillRect(0, 0, c.width, c.height);
+              const bw = c.width / data.length;
+              data.forEach((v, i) => { ctx.fillStyle = '#9333ea'; ctx.fillRect(i * bw, c.height - (v / 255) * c.height, bw - 2, (v / 255) * c.height); });
+            };
+            draw(); rec.start();
+            ws.querySelector('#vrStart').classList.add('hidden');
+            ws.querySelector('#vrStop').classList.remove('hidden');
+          } catch (e) { showToast('Microphone access denied.', 'warning'); }
+        };
+        ws.querySelector('#vrStop').onclick = stopAll;
+        activeCleanup = stopAll;
+      },
+
+      // ---------- SECTION 4: 8 IMAGE & WATERMARK TOOLS ----------
+      'watermark-remover': (ws) => {
+        let origData = null, history = [], drawing = false;
+        ws.innerHTML = `
+          ${dropZoneHTML('wrIn', 'image/*', 'Upload an image to brush-remove watermarks')}
+          <div id="wrWrap" class="hidden space-y-3">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <label class="font-bold">Brush Size: <input id="wrSz" type="range" min="8" max="60" value="22" class="accent-amber-600 align-middle" /></label>
+              <button id="wrUndo" class="px-3 py-1.5 bg-neutral-200 dark:bg-neutral-800 font-bold">Undo</button>
+              <button id="wrReset" class="px-3 py-1.5 bg-neutral-200 dark:bg-neutral-800 font-bold">Reset</button>
+              <button id="wrDl" class="ml-auto px-4 py-1.5 bg-amber-600 text-white font-bold">Download PNG</button>
+            </div>
+            <div class="overflow-auto max-h-[380px] border border-neutral-300 dark:border-neutral-700 checker-bg flex justify-center">
+              <canvas id="wrCanvas" class="max-w-full h-auto cursor-crosshair touch-none"></canvas>
+            </div>
+          </div>
+        `;
+        const canvas = ws.querySelector('#wrCanvas'), ctx = canvas.getContext('2d');
+        const getPos = e => {
+          const r = canvas.getBoundingClientRect(), pt = e.touches ? e.touches[0] : e;
+          return { x: (pt.clientX - r.left) * (canvas.width / r.width), y: (pt.clientY - r.top) * (canvas.height / r.height) };
+        };
+        const heal = (x, y) => {
+          const rad = +ws.querySelector('#wrSz').value;
+          const sx = Math.max(0, Math.floor(x - rad)), sy = Math.max(0, Math.floor(y - rad));
+          const w = Math.min(canvas.width - sx, rad * 2), h = Math.min(canvas.height - sy, rad * 2);
+          if (w < 4 || h < 4) return;
+          const imgD = ctx.getImageData(sx, sy, w, h), d = imgD.data;
+          let rSum = 0, gSum = 0, bSum = 0, cnt = 0;
+          for (let py = 0; py < h; py++) {
+            for (let px = 0; px < w; px++) {
+              if (px === 0 || py === 0 || px === w - 1 || py === h - 1) {
+                const idx = (py * w + px) * 4;
+                rSum += d[idx]; gSum += d[idx + 1]; bSum += d[idx + 2]; cnt++;
+              }
+            }
+          }
+          if (!cnt) return;
+          const ar = rSum / cnt, ag = gSum / cnt, ab = bSum / cnt;
+          for (let py = 0; py < h; py++) {
+            for (let px = 0; px < w; px++) {
+              const dist = Math.hypot(px - w / 2, py - h / 2) / (rad || 1);
+              if (dist < 1) {
+                const idx = (py * w + px) * 4, blend = 1 - dist;
+                d[idx] = d[idx] * (1 - blend) + ar * blend;
+                d[idx + 1] = d[idx + 1] * (1 - blend) + ag * blend;
+                d[idx + 2] = d[idx + 2] * (1 - blend) + ab * blend;
+              }
+            }
+          }
+          ctx.putImageData(imgD, sx, sy);
+        };
+        const down = e => { e.preventDefault(); history.push(ctx.getImageData(0, 0, canvas.width, canvas.height)); if (history.length > 15) history.shift(); drawing = true; const p = getPos(e); heal(p.x, p.y); };
+        const move = e => { if (!drawing) return; e.preventDefault(); const p = getPos(e); heal(p.x, p.y); };
+        const up = () => { drawing = false; };
+        canvas.addEventListener('mousedown', down); canvas.addEventListener('mousemove', move); window.addEventListener('mouseup', up);
+        canvas.addEventListener('touchstart', down, { passive: false }); canvas.addEventListener('touchmove', move, { passive: false }); window.addEventListener('touchend', up);
+        activeCleanup = () => { window.removeEventListener('mouseup', up); window.removeEventListener('touchend', up); };
+        bindDropZone(ws, 'wrIn', fs => {
+          const img = new Image();
+          img.onload = () => {
+            canvas.width = img.width; canvas.height = img.height;
+            ctx.drawImage(img, 0, 0); origData = ctx.getImageData(0, 0, canvas.width, canvas.height); history = [];
+            ws.querySelector('#wrWrap').classList.remove('hidden');
+          };
+          img.src = URL.createObjectURL(fs[0]);
+        });
+        ws.querySelector('#wrUndo').onclick = () => { if (history.length) ctx.putImageData(history.pop(), 0, 0); };
+        ws.querySelector('#wrReset').onclick = () => { if (origData) ctx.putImageData(origData, 0, 0); };
+        ws.querySelector('#wrDl').onclick = () => canvas.toBlob(b => downloadBlob(b, 'cleaned.png'));
+      },
+
+      'exact-compressor': (ws) => {
+        let imgEl = null;
+        ws.innerHTML = `
+          ${dropZoneHTML('ecIn', 'image/*', 'Upload an image to compress to exact KB')}
+          <div id="ecCtrl" class="hidden space-y-3">
+            <div class="flex flex-wrap gap-2 text-xs">
+              <button data-kb="50" class="ecPre px-3 py-1.5 bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-bold">50 KB</button>
+              <button data-kb="100" class="ecPre px-3 py-1.5 bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-bold">100 KB</button>
+              <button data-kb="200" class="ecPre px-3 py-1.5 bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-bold">200 KB</button>
+              <input id="ecKb" type="number" value="100" min="10" class="w-24 px-2 py-1.5 border dark:bg-neutral-800 font-bold" /> <span class="self-center font-bold">KB</span>
+            </div>
+            <p id="ecStat" class="text-xs font-bold text-amber-700 dark:text-amber-400"></p>
+            <button id="ecGo" class="w-full py-3 bg-amber-600 text-white font-bold text-sm">Compress & Download JPG</button>
+          </div>
+        `;
+        ws.querySelectorAll('.ecPre').forEach(b => b.onclick = () => ws.querySelector('#ecKb').value = b.dataset.kb);
+        bindDropZone(ws, 'ecIn', fs => {
+          imgEl = new Image();
+          imgEl.onload = () => {
+            ws.querySelector('#ecStat').textContent = `Original: ${(fs[0].size / 1024).toFixed(1)} KB (${imgEl.width}×${imgEl.height})`;
+            ws.querySelector('#ecCtrl').classList.remove('hidden');
+          };
+          imgEl.src = URL.createObjectURL(fs[0]);
+        });
+        ws.querySelector('#ecGo').onclick = async () => {
+          const target = (+ws.querySelector('#ecKb').value || 100) * 1024;
+          const c = document.createElement('canvas'); c.width = imgEl.width; c.height = imgEl.height;
+          const ctx = c.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(imgEl, 0, 0);
+          let lo = 0.05, hi = 0.98, bestBlob = null;
+          for (let i = 0; i < 8; i++) {
+            const mid = (lo + hi) / 2;
+            const b = await new Promise(res => c.toBlob(res, 'image/jpeg', mid));
+            if (b.size <= target) { bestBlob = b; lo = mid; } else hi = mid;
+          }
+          if (!bestBlob) bestBlob = await new Promise(res => c.toBlob(res, 'image/jpeg', 0.05));
+          ws.querySelector('#ecStat').textContent = `Final Size: ${(bestBlob.size / 1024).toFixed(1)} KB`;
+          downloadBlob(bestBlob, `compressed-${Math.round(bestBlob.size / 1024)}kb.jpg`);
+          showToast('Image compressed!', 'success');
+        };
+      },
+
+      'image-converter': (ws) => {
+        let files = [];
+        ws.innerHTML = `
+          ${dropZoneHTML('icIn', 'image/*', 'Upload one or more images to convert', true)}
+          <div id="icCtrl" class="hidden space-y-3">
+            <select id="icFmt" class="w-full px-3 py-2 border dark:bg-neutral-800 dark:border-neutral-700 text-sm font-bold">
+              <option value="image/png">Convert to PNG</option>
+              <option value="image/jpeg">Convert to JPG</option>
+              <option value="image/webp">Convert to WEBP</option>
+            </select>
+            <button id="icGo" class="w-full py-3 bg-amber-600 text-white font-bold text-sm">Convert & Download</button>
+          </div>
+        `;
+        bindDropZone(ws, 'icIn', fs => { files = fs; ws.querySelector('#icCtrl').classList.remove('hidden'); });
+        ws.querySelector('#icGo').onclick = async () => {
+          const fmt = ws.querySelector('#icFmt').value, ext = fmt.split('/')[1];
+          const zip = files.length > 1 ? new JSZip() : null;
+          for (const f of files) {
+            const img = await new Promise(res => { const i = new Image(); i.onload = () => res(i); i.src = URL.createObjectURL(f); });
+            const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+            const ctx = c.getContext('2d');
+            if (fmt === 'image/jpeg') { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height); }
+            ctx.drawImage(img, 0, 0);
+            const blob = await new Promise(res => c.toBlob(res, fmt, 0.92));
+            const outName = f.name.replace(/\.[^.]+$/, '') + '.' + ext;
+            if (zip) zip.file(outName, blob); else downloadBlob(blob, outName);
+          }
+          if (zip) downloadBlob(await zip.generateAsync({ type: 'blob' }), `converted-${ext}.zip`);
+          showToast('Conversion complete!', 'success');
+        };
+      },
+
+      'image-resizer': (ws) => {
+        let img = null;
+        ws.innerHTML = `
+          ${dropZoneHTML('irIn', 'image/*', 'Upload an image to resize')}
+          <div id="irCtrl" class="hidden space-y-3 text-xs">
+            <div class="flex flex-wrap gap-2">
+              <button data-w="1080" data-h="1080" class="irPre px-3 py-1.5 bg-neutral-200 dark:bg-neutral-800 font-bold">Instagram 1080×1080</button>
+              <button data-w="1280" data-h="720" class="irPre px-3 py-1.5 bg-neutral-200 dark:bg-neutral-800 font-bold">YouTube 1280×720</button>
+              <button data-w="600" data-h="600" class="irPre px-3 py-1.5 bg-neutral-200 dark:bg-neutral-800 font-bold">Passport 600×600</button>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="font-bold">Width (px)<input id="irW" type="number" class="w-full mt-1 px-2 py-1.5 border dark:bg-neutral-800" /></label>
+              <label class="font-bold">Height (px)<input id="irH" type="number" class="w-full mt-1 px-2 py-1.5 border dark:bg-neutral-800" /></label>
+            </div>
+            <button id="irGo" class="w-full py-3 bg-amber-600 text-white font-bold text-sm">Resize & Download PNG</button>
+          </div>
+        `;
+        ws.querySelectorAll('.irPre').forEach(b => b.onclick = () => { ws.querySelector('#irW').value = b.dataset.w; ws.querySelector('#irH').value = b.dataset.h; });
+        bindDropZone(ws, 'irIn', fs => {
+          img = new Image();
+          img.onload = () => { ws.querySelector('#irW').value = img.width; ws.querySelector('#irH').value = img.height; ws.querySelector('#irCtrl').classList.remove('hidden'); };
+          img.src = URL.createObjectURL(fs[0]);
+        });
+        ws.querySelector('#irGo').onclick = () => {
+          const w = Math.max(1, +ws.querySelector('#irW').value), h = Math.max(1, +ws.querySelector('#irH').value);
+          const c = document.createElement('canvas'); c.width = w; c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          c.toBlob(b => { downloadBlob(b, `resized-${w}x${h}.png`); showToast('Image resized!', 'success'); });
+        };
+      },
+
+      'photo-filters': (ws) => {
+        let img = null;
+        ws.innerHTML = `
+          ${dropZoneHTML('pfIn', 'image/*', 'Upload a photo to adjust filters')}
+          <div id="pfWrap" class="hidden space-y-3">
+            <canvas id="pfCan" class="max-w-full max-h-60 mx-auto border border-neutral-300 dark:border-neutral-700"></canvas>
+            <div class="grid grid-cols-2 gap-3 text-xs font-bold">
+              <label>Brightness<input id="pfBr" type="range" min="50" max="150" value="100" class="w-full accent-amber-600" /></label>
+              <label>Contrast<input id="pfCo" type="range" min="50" max="150" value="100" class="w-full accent-amber-600" /></label>
+              <label>Saturate<input id="pfSa" type="range" min="0" max="200" value="100" class="w-full accent-amber-600" /></label>
+              <label>Sepia<input id="pfSe" type="range" min="0" max="100" value="0" class="w-full accent-amber-600" /></label>
+            </div>
+            <button id="pfDl" class="w-full py-3 bg-amber-600 text-white font-bold text-sm">Download Filtered PNG</button>
+          </div>
+        `;
+        const can = ws.querySelector('#pfCan'), ctx = can.getContext('2d');
+        const render = () => {
+          if (!img) return;
+          ctx.filter = `brightness(${ws.querySelector('#pfBr').value}%) contrast(${ws.querySelector('#pfCo').value}%) saturate(${ws.querySelector('#pfSa').value}%) sepia(${ws.querySelector('#pfSe').value}%)`;
+          ctx.clearRect(0, 0, can.width, can.height); ctx.drawImage(img, 0, 0);
+        };
+        ws.querySelectorAll('input[type=range]').forEach(r => r.oninput = render);
+        bindDropZone(ws, 'pfIn', fs => {
+          img = new Image();
+          img.onload = () => { can.width = img.width; can.height = img.height; render(); ws.querySelector('#pfWrap').classList.remove('hidden'); };
+          img.src = URL.createObjectURL(fs[0]);
+        });
+        ws.querySelector('#pfDl').onclick = () => can.toBlob(b => downloadBlob(b, 'filtered.png'));
+      },
+
+      'image-watermark': (ws) => {
+        let img = null;
+        ws.innerHTML = `
+          ${dropZoneHTML('iwIn', 'image/*', 'Upload a photo to add a watermark')}
+          <div id="iwWrap" class="hidden space-y-3">
+            <canvas id="iwCan" class="max-w-full max-h-60 mx-auto border border-neutral-300 dark:border-neutral-700"></canvas>
+            <input id="iwTxt" value="© OmniTools Studio" class="w-full px-3 py-2 border dark:bg-neutral-800 text-sm font-bold" />
+            <button id="iwDl" class="w-full py-3 bg-amber-600 text-white font-bold text-sm">Download Watermarked PNG</button>
+          </div>
+        `;
+        const can = ws.querySelector('#iwCan'), ctx = can.getContext('2d');
+        const render = () => {
+          if (!img) return;
+          ctx.drawImage(img, 0, 0);
+          ctx.font = `bold ${Math.max(20, Math.floor(can.width / 18))}px Inter, sans-serif`;
+          ctx.fillStyle = 'rgba(255,255,255,0.65)'; ctx.textAlign = 'right';
+          ctx.fillText(ws.querySelector('#iwTxt').value, can.width - 20, can.height - 20);
+        };
+        ws.querySelector('#iwTxt').oninput = render;
+        bindDropZone(ws, 'iwIn', fs => {
+          img = new Image();
+          img.onload = () => { can.width = img.width; can.height = img.height; render(); ws.querySelector('#iwWrap').classList.remove('hidden'); };
+          img.src = URL.createObjectURL(fs[0]);
+        });
+        ws.querySelector('#iwDl').onclick = () => can.toBlob(b => downloadBlob(b, 'watermarked.png'));
+      },
+
+      'bg-color-remover': (ws) => {
+        ws.innerHTML = `
+          ${dropZoneHTML('bgIn', 'image/*', 'Upload image & click any background color to remove')}
+          <div id="bgWrap" class="hidden space-y-3">
+            <label class="block text-xs font-bold">Tolerance: <input id="bgTol" type="range" min="5" max="100" value="32" class="accent-amber-600 align-middle" /></label>
+            <div class="checker-bg border border-neutral-300 dark:border-neutral-700 flex justify-center overflow-auto max-h-72">
+              <canvas id="bgCan" class="max-w-full h-auto cursor-crosshair"></canvas>
+            </div>
+            <button id="bgDl" class="w-full py-3 bg-amber-600 text-white font-bold text-sm">Download Transparent PNG</button>
+          </div>
+        `;
+        const can = ws.querySelector('#bgCan'), ctx = can.getContext('2d');
+        bindDropZone(ws, 'bgIn', fs => {
+          const img = new Image();
+          img.onload = () => { can.width = img.width; can.height = img.height; ctx.drawImage(img, 0, 0); ws.querySelector('#bgWrap').classList.remove('hidden'); };
+          img.src = URL.createObjectURL(fs[0]);
+        });
+        can.onclick = e => {
+          const r = can.getBoundingClientRect();
+          const x = Math.floor((e.clientX - r.left) * (can.width / r.width)), y = Math.floor((e.clientY - r.top) * (can.height / r.height));
+          const px = ctx.getImageData(x, y, 1, 1).data, tol = +ws.querySelector('#bgTol').value;
+          const imgD = ctx.getImageData(0, 0, can.width, can.height), d = imgD.data;
+          for (let i = 0; i < d.length; i += 4) {
+            if (Math.abs(d[i] - px[0]) < tol && Math.abs(d[i + 1] - px[1]) < tol && Math.abs(d[i + 2] - px[2]) < tol) d[i + 3] = 0;
+          }
+          ctx.putImageData(imgD, 0, 0);
+          showToast('Color removed!', 'success');
+        };
+        ws.querySelector('#bgDl').onclick = () => can.toBlob(b => downloadBlob(b, 'transparent.png'));
+      },
+
+      'color-picker': (ws) => {
+        ws.innerHTML = `
+          ${dropZoneHTML('cpIn', 'image/*', 'Upload an image to pick colors & extract palette')}
+          <div id="cpWrap" class="hidden space-y-3">
+            <canvas id="cpCan" class="max-w-full max-h-60 mx-auto border border-neutral-300 dark:border-neutral-700 cursor-crosshair"></canvas>
+            <div id="cpPick" class="p-3 bg-neutral-100 dark:bg-neutral-800 text-xs font-bold">Click anywhere on the image to pick a color</div>
+            <div id="cpPal" class="grid grid-cols-6 gap-2"></div>
+          </div>
+        `;
+        const can = ws.querySelector('#cpCan'), ctx = can.getContext('2d');
+        const toHex = (r, g, b) => '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase();
+        bindDropZone(ws, 'cpIn', fs => {
+          const img = new Image();
+          img.onload = () => {
+            can.width = img.width; can.height = img.height; ctx.drawImage(img, 0, 0);
+            const pal = ws.querySelector('#cpPal'); pal.innerHTML = '';
+            for (let i = 1; i <= 6; i++) {
+              const p = ctx.getImageData(Math.floor(can.width * i / 7), Math.floor(can.height / 2), 1, 1).data;
+              const hex = toHex(p[0], p[1], p[2]);
+              const btn = document.createElement('button');
+              btn.className = 'h-12 text-[10px] font-bold text-white shadow';
+              btn.style.backgroundColor = hex; btn.textContent = hex;
+              btn.onclick = () => copyTextSafe(hex);
+              pal.appendChild(btn);
+            }
+            ws.querySelector('#cpWrap').classList.remove('hidden');
+          };
+          img.src = URL.createObjectURL(fs[0]);
+        });
+        can.onclick = e => {
+          const r = can.getBoundingClientRect();
+          const x = Math.floor((e.clientX - r.left) * (can.width / r.width)), y = Math.floor((e.clientY - r.top) * (can.height / r.height));
+          const p = ctx.getImageData(x, y, 1, 1).data, hex = toHex(p[0], p[1], p[2]);
+          ws.querySelector('#cpPick').innerHTML = `<span class="inline-block w-4 h-4 align-middle mr-2 border" style="background:${hex}"></span>Picked: ${hex} — rgb(${p[0]}, ${p[1]}, ${p[2]})`;
+          copyTextSafe(hex);
+        };
+      },
+
+      // ---------- SECTION 5: 8 SMART, AI & EVERYDAY UTILITIES ----------
+      'ocr-tool': (ws) => {
+        ws.innerHTML = `
+          <select id="ocrLang" class="px-3 py-2 border dark:bg-neutral-800 dark:border-neutral-700 text-xs font-bold">
+            <option value="eng">English</option><option value="hin">Hindi</option>
+          </select>
+          ${dropZoneHTML('ocrIn', 'image/*', 'Upload an image with text to scan (OCR)')}
+          <p id="ocrStat" class="text-xs font-bold text-fuchsia-700 dark:text-fuchsia-400"></p>
+          <textarea id="ocrOut" rows="7" placeholder="Recognized text will appear here..." class="w-full p-3 border dark:bg-neutral-800 dark:border-neutral-700 text-sm"></textarea>
+          <div class="flex gap-2">
+            <button id="ocrCopy" class="px-4 py-2 bg-neutral-900 dark:bg-neutral-700 text-white text-xs font-bold">Copy Text</button>
+            <button id="ocrWrite" class="px-4 py-2 bg-orange-600 text-white text-xs font-bold">Open in Document Writer</button>
+          </div>
+        `;
+        bindDropZone(ws, 'ocrIn', async fs => {
+          if (!window.Tesseract) return showToast('Tesseract OCR library not loaded.', 'error');
+          ws.querySelector('#ocrStat').textContent = 'Scanning image... Please wait.';
+          try {
+            const res = await Tesseract.recognize(fs[0], ws.querySelector('#ocrLang').value);
+            ws.querySelector('#ocrOut').value = res.data.text.trim();
+            ws.querySelector('#ocrStat').textContent = 'OCR Complete!';
+            showToast('Text extracted from image!', 'success');
+          } catch (e) { ws.querySelector('#ocrStat').textContent = 'OCR Failed: ' + e.message; }
+        });
+        ws.querySelector('#ocrCopy').onclick = () => copyTextSafe(ws.querySelector('#ocrOut').value);
+        ws.querySelector('#ocrWrite').onclick = () => openInWriter(ws.querySelector('#ocrOut').value);
+      },
+
+      'qr-generator': (ws) => {
+        ws.innerHTML = `
+          <div class="grid md:grid-cols-2 gap-4 items-center">
+            <div class="space-y-3 text-xs">
+              <input id="qrTxt" value="https://omnitools.studio" placeholder="Enter URL, Text, or UPI link" class="w-full px-3 py-2 border dark:bg-neutral-800 dark:border-neutral-700 text-sm" />
+              <div class="flex gap-2">
+                <label class="flex-1 font-bold">Foreground<input id="qrFg" type="color" value="#171717" class="w-full h-9 mt-1" /></label>
+                <label class="flex-1 font-bold">Background<input id="qrBg" type="color" value="#ffffff" class="w-full h-9 mt-1" /></label>
+              </div>
+              <button id="qrDl" class="w-full py-2.5 bg-fuchsia-700 text-white font-bold text-sm">Download QR PNG</button>
+            </div>
+            <div class="flex justify-center p-4 bg-white border border-neutral-300"><div id="qrBox"></div></div>
+          </div>
+        `;
+        const gen = () => {
+          const box = ws.querySelector('#qrBox'); box.innerHTML = '';
+          if (window.QRCode) {
+            new QRCode(box, { text: ws.querySelector('#qrTxt').value || 'OmniTools', width: 200, height: 200, colorDark: ws.querySelector('#qrFg').value, colorLight: ws.querySelector('#qrBg').value });
+          }
+        };
+        ['#qrTxt', '#qrFg', '#qrBg'].forEach(s => ws.querySelector(s).oninput = gen); gen();
+        ws.querySelector('#qrDl').onclick = () => {
+          const can = ws.querySelector('#qrBox canvas'), img = ws.querySelector('#qrBox img');
+          if (can) can.toBlob(b => downloadBlob(b, 'qrcode.png'));
+          else if (img) fetch(img.src).then(r => r.blob()).then(b => downloadBlob(b, 'qrcode.png'));
+        };
+      },
+
+      'zip-tool': (ws) => {
+        ws.innerHTML = `
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="space-y-2">
+              <p class="text-xs font-extrabold uppercase">Create ZIP Archive</p>
+              ${dropZoneHTML('zpMk', '*', 'Drop multiple files to pack into ZIP', true)}
+            </div>
+            <div class="space-y-2">
+              <p class="text-xs font-extrabold uppercase">Extract ZIP Archive</p>
+              ${dropZoneHTML('zpEx', '.zip', 'Drop a .ZIP file to view & download files')}
+              <div id="zpList" class="space-y-1.5 text-xs max-h-48 overflow-y-auto"></div>
+            </div>
+          </div>
+        `;
+        bindDropZone(ws, 'zpMk', async fs => {
+          const zip = new JSZip();
+          fs.forEach(f => zip.file(f.name, f));
+          downloadBlob(await zip.generateAsync({ type: 'blob' }), 'archive.zip');
+          showToast('ZIP created!', 'success');
+        });
+        bindDropZone(ws, 'zpEx', async fs => {
+          const zip = await JSZip.loadAsync(fs[0]), list = ws.querySelector('#zpList'); list.innerHTML = '';
+          zip.forEach((rel, entry) => {
+            if (entry.dir) return;
+            const btn = document.createElement('button');
+            btn.className = 'w-full flex justify-between p-2 bg-neutral-100 dark:bg-neutral-800 hover:bg-fuchsia-50 dark:hover:bg-fuchsia-950 font-semibold';
+            btn.innerHTML = `<span class="truncate">${escapeHtml(rel)}</span><span class="text-fuchsia-700 dark:text-fuchsia-400">Download</span>`;
+            btn.onclick = async () => downloadBlob(await entry.async('blob'), rel.split('/').pop());
+            list.appendChild(btn);
+          });
+        });
+      },
+
+      'password-gen': (ws) => {
+        ws.innerHTML = `
+          <div class="flex gap-2">
+            <input id="pwOut" readonly class="flex-1 px-4 py-3 border dark:bg-neutral-800 dark:border-neutral-700 font-mono text-base font-bold" />
+            <button id="pwCp" class="px-4 py-2 bg-fuchsia-700 text-white font-bold text-xs">Copy</button>
+          </div>
+          <label class="block text-xs font-bold">Length: <span id="pwLV">16</span>
+            <input id="pwL" type="range" min="8" max="40" value="16" class="w-full accent-fuchsia-700" />
+          </label>
+          <div class="flex flex-wrap gap-4 text-xs font-semibold">
+            <label><input id="pwUp" type="checkbox" checked /> Uppercase</label>
+            <label><input id="pwNum" type="checkbox" checked /> Numbers</label>
+            <label><input id="pwSym" type="checkbox" checked /> Symbols</label>
+          </div>
+          <button id="pwGo" class="w-full py-2.5 bg-neutral-900 dark:bg-fuchsia-700 text-white font-bold text-sm">Generate New Password</button>
+        `;
+        const gen = () => {
+          const len = +ws.querySelector('#pwL').value; ws.querySelector('#pwLV').textContent = len;
+          let chars = 'abcdefghijklmnopqrstuvwxyz';
+          if (ws.querySelector('#pwUp').checked) chars += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+          if (ws.querySelector('#pwNum').checked) chars += '0123456789';
+          if (ws.querySelector('#pwSym').checked) chars += '!@#$%^&*()-_=+[]{}';
+          const arr = new Uint32Array(len); crypto.getRandomValues(arr);
+          ws.querySelector('#pwOut').value = Array.from(arr, n => chars[n % chars.length]).join('');
+        };
+        ws.querySelector('#pwGo').onclick = gen;
+        ws.querySelector('#pwL').oninput = gen;
+        ws.querySelector('#pwCp').onclick = () => copyTextSafe(ws.querySelector('#pwOut').value);
+        gen();
+      },
+
+      'json-csv': (ws) => {
+        ws.innerHTML = `
+          <textarea id="jcIn" rows="8" class="w-full p-3 border dark:bg-neutral-800 dark:border-neutral-700 font-mono text-xs">[{"name":"Aarav","city":"Pune"},{"name":"Riya","city":"Mumbai"}]</textarea>
+          <div class="flex flex-wrap gap-2">
+            <button id="jcBeau" class="px-3 py-2 bg-fuchsia-700 text-white text-xs font-bold">Beautify JSON</button>
+            <button id="jcMin" class="px-3 py-2 bg-neutral-800 text-white text-xs font-bold">Minify JSON</button>
+            <button id="jcCsv" class="px-3 py-2 bg-orange-600 text-white text-xs font-bold">JSON → CSV</button>
+            <button id="jcCp" class="ml-auto px-3 py-2 bg-neutral-200 dark:bg-neutral-700 text-xs font-bold">Copy</button>
+          </div>
+        `;
+        const el = ws.querySelector('#jcIn');
+        ws.querySelector('#jcBeau').onclick = () => { try { el.value = JSON.stringify(JSON.parse(el.value), null, 2); } catch (e) { showToast('Invalid JSON', 'error'); } };
+        ws.querySelector('#jcMin').onclick = () => { try { el.value = JSON.stringify(JSON.parse(el.value)); } catch (e) { showToast('Invalid JSON', 'error'); } };
+        ws.querySelector('#jcCsv').onclick = () => {
+          try {
+            const arr = JSON.parse(el.value);
+            if (!Array.isArray(arr) || !arr.length) return showToast('Provide a JSON array of objects.', 'warning');
+            const keys = Object.keys(arr[0]);
+            const csv = [keys.join(','), ...arr.map(o => keys.map(k => `"${String(o[k] ?? '').replace(/"/g, '""')}"`).join(','))].join('\n');
+            el.value = csv; showToast('Converted to CSV!', 'success');
+          } catch (e) { showToast('Invalid JSON array.', 'error'); }
+        };
+        ws.querySelector('#jcCp').onclick = () => copyTextSafe(el.value);
+      },
+
+      'base64-tool': (ws) => {
+        ws.innerHTML = `
+          <textarea id="b64In" rows="7" placeholder="Enter text or Base64 string..." class="w-full p-3 border dark:bg-neutral-800 dark:border-neutral-700 font-mono text-xs"></textarea>
+          <div class="flex flex-wrap gap-2">
+            <button id="b64Enc" class="px-4 py-2 bg-fuchsia-700 text-white text-xs font-bold">Encode to Base64</button>
+            <button id="b64Dec" class="px-4 py-2 bg-orange-600 text-white text-xs font-bold">Decode Base64</button>
+            <button id="b64Cp" class="ml-auto px-4 py-2 bg-neutral-200 dark:bg-neutral-700 text-xs font-bold">Copy</button>
+          </div>
+        `;
+        const el = ws.querySelector('#b64In');
+        ws.querySelector('#b64Enc').onclick = () => { try { el.value = btoa(unescape(encodeURIComponent(el.value))); } catch (e) { showToast('Encode error', 'error'); } };
+        ws.querySelector('#b64Dec').onclick = () => { try { el.value = decodeURIComponent(escape(atob(el.value.trim()))); } catch (e) { showToast('Invalid Base64', 'error'); } };
+        ws.querySelector('#b64Cp').onclick = () => copyTextSafe(el.value);
+      },
+
+      'unit-converter': (ws) => {
+        ws.innerHTML = `
+          <div class="grid sm:grid-cols-3 gap-3 text-xs">
+            <input id="ucVal" type="number" value="1" class="px-3 py-2 border dark:bg-neutral-800 dark:border-neutral-700 font-bold text-sm" />
+            <select id="ucMode" class="sm:col-span-2 px-3 py-2 border dark:bg-neutral-800 dark:border-neutral-700 font-bold text-sm">
+              <option value="mb2gb">Megabytes (MB) → Gigabytes (GB)</option>
+              <option value="gb2mb">Gigabytes (GB) → Megabytes (MB)</option>
+              <option value="km2mi">Kilometers (km) → Miles (mi)</option>
+              <option value="kg2lb">Kilograms (kg) → Pounds (lb)</option>
+              <option value="c2f">Celsius (°C) → Fahrenheit (°F)</option>
+            </select>
+          </div>
+          <div id="ucOut" class="p-4 bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 text-lg font-black text-fuchsia-700 dark:text-fuchsia-400"></div>
+        `;
+        const calc = () => {
+          const v = +ws.querySelector('#ucVal').value || 0, m = ws.querySelector('#ucMode').value;
+          const map = {
+            mb2gb: `${(v / 1024).toFixed(4)} GB`,
+            gb2mb: `${(v * 1024).toFixed(2)} MB`,
+            km2mi: `${(v * 0.621371).toFixed(4)} miles`,
+            kg2lb: `${(v * 2.20462).toFixed(4)} lbs`,
+            c2f: `${((v * 9) / 5 + 32).toFixed(2)} °F`
+          };
+          ws.querySelector('#ucOut').textContent = `Result: ${map[m]}`;
+        };
+        ws.querySelector('#ucVal').oninput = calc; ws.querySelector('#ucMode').onchange = calc; calc();
+      },
+
+      'text-to-speech': (ws) => {
+        ws.innerHTML = `
+          <textarea id="ttsIn" rows="6" class="w-full p-3 border dark:bg-neutral-800 dark:border-neutral-700 text-sm">Welcome to OmniTools Studio! All 50 tools run privately in your browser.</textarea>
+          <label class="block text-xs font-bold">Speed: <span id="ttsRV">1.0x</span>
+            <input id="ttsR" type="range" min="0.5" max="2" step="0.1" value="1" class="w-full accent-fuchsia-700" />
+          </label>
+          <div class="flex gap-2">
+            <button id="ttsGo" class="flex-1 py-2.5 bg-fuchsia-700 text-white font-bold text-sm">Speak Aloud</button>
+            <button id="ttsSt" class="px-5 py-2.5 bg-rose-600 text-white font-bold text-sm">Stop</button>
+          </div>
+        `;
+        ws.querySelector('#ttsR').oninput = e => ws.querySelector('#ttsRV').textContent = e.target.value + 'x';
+        ws.querySelector('#ttsGo').onclick = () => {
+          if (!window.speechSynthesis) return showToast('Speech Synthesis not supported.', 'warning');
+          speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(ws.querySelector('#ttsIn').value);
+          u.rate = +ws.querySelector('#ttsR').value;
+          speechSynthesis.speak(u);
+        };
+        ws.querySelector('#ttsSt').onclick = () => { if (window.speechSynthesis) speechSynthesis.cancel(); };
+        activeCleanup = () => { if (window.speechSynthesis) speechSynthesis.cancel(); };
+      }
+    };
+
+    // ==================== RENDER SECTIONS ====================
+    function renderSections(filterText = '') {
+      const container = document.getElementById('sectionsContainer');
+      if (!container) return;
+      const q = filterText.trim().toLowerCase();
+      container.innerHTML = '';
+
+      SECTIONS.forEach(sec => {
+        if (activeCategory !== 'all' && activeCategory !== sec.key) return;
+        let tools = sec.tools;
+        if (sec.key === 'pdf' && activePdfSub !== 'all' && !q) {
+          tools = tools.filter(t => t.sub === activePdfSub);
+        }
+        if (q) {
+          tools = tools.filter(t => t.name.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) || sec.title.toLowerCase().includes(q));
+        }
+        if (!tools.length) return;
+
+        const subTabs = sec.key === 'pdf' ? `
+          <div class="flex flex-wrap gap-1.5 mt-4">
+            ${[['all','All (20)'],['organize','Organize (6)'],['convert','Convert (4)'],['edit','Edit & Sign (5)'],['optimize','Optimize (5)']].map(([k, lbl]) => `
+              <button data-pdfsub="${k}" class="px-3 py-1.5 text-xs font-bold border transition ${activePdfSub === k ? 'bg-rose-600 text-white border-rose-600' : 'bg-white dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 border-neutral-300 dark:border-neutral-700 hover:border-rose-500'}">${lbl}</button>
+            `).join('')}
+          </div>
+        ` : '';
+
+        const sectionEl = document.createElement('section');
+        sectionEl.id = sec.id;
+        sectionEl.className = 'scroll-mt-20';
+        sectionEl.innerHTML = `
+          <div class="p-4 sm:p-5 ${sec.accent.bg} border ${sec.accent.border} mb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 ${sec.accent.iconBg} text-white flex items-center justify-center shrink-0">
+                <i data-lucide="${sec.icon}" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h2 class="text-lg sm:text-xl font-black text-neutral-900 dark:text-white">${sec.title}</h2>
+                <p class="text-xs text-neutral-600 dark:text-neutral-400">${sec.subtitle}</p>
+              </div>
+            </div>
+            ${subTabs}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            ${tools.map(t => `
+              <button onclick="openTool('${t.id}')" class="group text-left p-4 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 ${sec.accent.hover} hover:shadow-sm transition flex items-start gap-3">
+                <div class="w-9 h-9 ${sec.accent.bg} ${sec.accent.text} border ${sec.accent.border} flex items-center justify-center shrink-0">
+                  <i data-lucide="${t.icon}" class="w-4 h-4"></i>
+                </div>
+                <div class="min-w-0">
+                  <h3 class="font-bold text-sm text-neutral-900 dark:text-white group-hover:${sec.accent.text} truncate">${t.name}</h3>
+                  <p class="text-xs text-neutral-500 dark:text-neutral-400 mt-1 line-clamp-2">${t.desc}</p>
+                </div>
+              </button>
+            `).join('')}
+          </div>
+        `;
+        sectionEl.querySelectorAll('[data-pdfsub]').forEach(b => b.onclick = () => {
+          activePdfSub = b.dataset.pdfsub;
+          renderSections(document.getElementById('heroSearchInput').value);
+        });
+        container.appendChild(sectionEl);
+      });
+
+      if (!container.children.length) {
+        container.innerHTML = `<div class="text-center py-12 text-neutral-500 text-sm font-semibold">No matching tools found.</div>`;
+      }
+      refreshIcons();
+    }
+
+    // ==================== MODAL, SEARCH & THEME HANDLERS ====================
+    function openTool(id) {
+      const tool = ALL_TOOLS.find(t => t.id === id);
+      const handler = TOOL_HANDLERS[id];
+      if (!tool || !handler) return showToast('Tool not found.', 'error');
+
+      if (activeCleanup) {
+        try { activeCleanup(); } catch (e) {}
+        activeCleanup = null;
+      }
+
+      document.getElementById('modalTitle').textContent = tool.name;
+      document.getElementById('modalDesc').textContent = tool.desc;
+      const iconWrap = document.getElementById('modalIconWrap');
+      iconWrap.className = `w-9 h-9 flex items-center justify-center text-white shrink-0 ${tool.accent.iconBg}`;
+      iconWrap.innerHTML = `<i data-lucide="${tool.icon}" class="w-5 h-5"></i>`;
+
+      const ws = document.getElementById('modalWorkspace');
+      ws.innerHTML = '';
+      try {
+        handler(ws);
+      } catch (e) {
+        ws.innerHTML = `<div class="p-4 bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-sm font-semibold">Error loading tool: ${escapeHtml(e.message)}</div>`;
+      }
+
+      document.getElementById('toolModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      refreshIcons();
+    }
+
+    function closeToolModal() {
+      if (activeCleanup) {
+        try { activeCleanup(); } catch (e) {}
+        activeCleanup = null;
+      }
+      document.getElementById('toolModal').classList.add('hidden');
+      document.getElementById('modalWorkspace').innerHTML = '';
+      document.body.style.overflow = '';
+    }
+
+    function openSearchModal() {
+      const modal = document.getElementById('searchModal');
+      const inp = document.getElementById('quickSearchInput');
+      modal.classList.remove('hidden');
+      inp.value = '';
+      renderQuickSearch('');
+      setTimeout(() => inp.focus(), 50);
+    }
+
+    function closeSearchModal() {
+      document.getElementById('searchModal').classList.add('hidden');
+    }
+
+    function renderQuickSearch(q) {
+      const query = q.trim().toLowerCase();
+      const matches = ALL_TOOLS.filter(t =>
+        !query ||
+        t.name.toLowerCase().includes(query) ||
+        t.desc.toLowerCase().includes(query) ||
+        t.sectionTitle.toLowerCase().includes(query)
+      ).slice(0, 14);
+
+      const box = document.getElementById('quickSearchResults');
+      if (!matches.length) {
+        box.innerHTML = `<div class="p-4 text-center text-xs text-neutral-500">No tools found.</div>`;
+        return;
+      }
+      box.innerHTML = matches.map(t => `
+        <button data-tid="${t.id}" class="w-full text-left px-4 py-3 hover:bg-neutral-100 dark:hover:bg-neutral-800 flex items-center justify-between gap-3 transition">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-7 h-7 ${t.accent.iconBg} text-white flex items-center justify-center shrink-0">
+              <i data-lucide="${t.icon}" class="w-3.5 h-3.5"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-neutral-900 dark:text-white truncate">${t.name}</div>
+              <div class="text-xs text-neutral-500 truncate">${t.desc}</div>
+            </div>
+          </div>
+          <span class="text-[10px] font-bold uppercase px-2 py-0.5 ${t.accent.badge} shrink-0">${t.sectionKey}</span>
+        </button>
+      `).join('');
+      box.querySelectorAll('[data-tid]').forEach(btn => {
+        btn.onclick = () => {
+          closeSearchModal();
+          openTool(btn.dataset.tid);
+        };
+      });
+      refreshIcons();
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      html.classList.toggle('light', !isDark);
+      try { localStorage.setItem('omni_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      const btn = document.getElementById('themeToggleBtn');
+      if (btn) btn.innerHTML = `<i data-lucide="${isDark ? 'sun' : 'moon'}" class="w-4 h-4"></i>`;
+      refreshIcons();
+    }
+
+    // ==================== REAL VISITOR COUNTER ====================
+    async function initVisitorCounter() {
+      const totalEl = document.getElementById('totalVisitorsCount');
+      if (!totalEl) return;
+
+      // Increment once per browser session; otherwise fetch the current real count
+      const alreadyCounted = sessionStorage.getItem('omni_view_counted') === '1';
+      const endpoint = alreadyCounted
+        ? 'https://api.counterapi.dev/v1/omnitools-live-views-v1/total/'
+        : 'https://api.counterapi.dev/v1/omnitools-live-views-v1/total/up';
+
+      try {
+        const res = await fetch(endpoint);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && typeof data.count === 'number') {
+            sessionStorage.setItem('omni_view_counted', '1');
+            totalEl.textContent = data.count.toLocaleString();
+            return;
+          }
+        }
+      } catch (e) {}
+
+      // Honest local fallback if counter API is unreachable (no fake base number)
+      let localCount = parseInt(localStorage.getItem('omni_real_views') || '0', 10) || 0;
+      if (!alreadyCounted) {
+        localCount += 1;
+        localStorage.setItem('omni_real_views', String(localCount));
+        sessionStorage.setItem('omni_view_counted', '1');
+      }
+      totalEl.textContent = localCount.toLocaleString();
+    }
+
+    // ==================== INITIALIZATION ====================
+    function initApp() {
+      try {
+        if (localStorage.getItem('omni_theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+          document.documentElement.classList.remove('light');
+          const btn = document.getElementById('themeToggleBtn');
+          if (btn) btn.innerHTML = `<i data-lucide="sun" class="w-4 h-4"></i>`;
+        }
+      } catch (e) {}
+
+      renderSections('');
+      initVisitorCounter();
+
+      const heroSearch = document.getElementById('heroSearchInput');
+      if (heroSearch) {
+        heroSearch.addEventListener('input', e => renderSections(e.target.value));
+      }
+
+      document.querySelectorAll('.cat-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          activeCategory = pill.dataset.cat;
+          document.querySelectorAll('.cat-pill').forEach(p => {
+            const isActive = p === pill;
+            p.classList.toggle('bg-neutral-900', isActive);
+            p.classList.toggle('dark:bg-white', isActive);
+            p.classList.toggle('text-white', isActive);
+            p.classList.toggle('dark:text-neutral-900', isActive);
+          });
+          renderSections(heroSearch ? heroSearch.value : '');
+        });
+      });
+
+      const quickInput = document.getElementById('quickSearchInput');
+      if (quickInput) {
+        quickInput.addEventListener('input', e => renderQuickSearch(e.target.value));
+      }
+
+      document.getElementById('toolModal').addEventListener('click', e => { if (e.target.id === 'toolModal') closeToolModal(); });
+      document.getElementById('searchModal').addEventListener('click', e => { if (e.target.id === 'searchModal') closeSearchModal(); });
+
+      document.addEventListener('keydown', e => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearchModal(); }
+        if (e.key === 'Escape') { closeToolModal(); closeSearchModal(); }
+      });
+
+      refreshIcons();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
